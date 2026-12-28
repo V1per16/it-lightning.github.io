@@ -1,0 +1,42 @@
+[
+  {
+    "titel": "Katharina-Sulzer-Platz",
+    "art": "Website für einen Platz in Winterthur, ein Auftrag aus der Familie",
+    "text": "Anreise, Geschäfte und Geschichte an einem Ort.",
+    "link": "https://www.katharina-sulzer-platz.ch/",
+    "linktext": "katharina-sulzer-platz.ch",
+    "bild": "sulzerplatz",
+    "farbe": "#eccd22",
+    "schrift": "#000"
+  },
+  {
+    "titel": "Gain a Tempo",
+    "art": "Eigenes Projekt",
+    "text": "Schach lernen, Aufgaben lösen und gegen den Computer spielen.",
+    "link": "https://gain-a-tempo.netlify.app/",
+    "linktext": "gain-a-tempo.netlify.app",
+    "bild": "tempo",
+    "farbe": "#f27ba6",
+    "schrift": "#000"
+  },
+  {
+    "titel": "Mein Portfolio",
+    "art": "Eigenes Projekt",
+    "text": "Womit ich arbeite, auf Englisch.",
+    "link": "https://sim0n-portfolio.netlify.app/",
+    "linktext": "sim0n-portfolio.netlify.app",
+    "bild": "portfolio",
+    "farbe": "#14181f",
+    "schrift": "#fff"
+  },
+  {
+    "titel": "Wanderungen Schweiz",
+    "art": "Eigenes Projekt",
+    "text": "Meine Touren mit Strecke, Zeit und Schwierigkeit.",
+    "link": "https://wanderungenschweiz.netlify.app/",
+    "linktext": "wanderungenschweiz.netlify.app",
+    "bild": "wandern",
+    "farbe": "#0b6b3f",
+    "schrift": "#fff"
+  }
+]

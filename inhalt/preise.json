@@ -1,0 +1,22 @@
+{
+  "pakete": [
+    {
+      "name": "Eine Seite",
+      "text": "Angebot, Preise, Öffnungszeiten und Kontakt untereinander auf einer Seite.",
+      "preis": 990
+    },
+    {
+      "name": "Bis 5 Seiten",
+      "text": "Zum Beispiel Start, Angebot, Preise, Über uns und Kontakt.",
+      "preis": 1490
+    },
+    {
+      "name": "Bis 10 Seiten",
+      "text": "Wenn jede Leistung oder jeder Bereich eine eigene Seite braucht. Dauert eher 6 bis 8 statt 3 bis 4 Wochen.",
+      "preis": 2490
+    }
+  ],
+  "stundenansatz": 90,
+  "selbst": 390,
+  "betreuung": 39
+}
