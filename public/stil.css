@@ -117,6 +117,7 @@ details p{padding:0 48px 22px 0;max-width:38em}
 .nachricht input,.nachricht textarea{display:block;width:100%;padding:12px 16px;font:inherit;color:#000;background:#fff;border:2px solid #000;border-radius:8px}
 .nachricht textarea{resize:vertical;min-height:130px}
 .nachricht .falle{position:absolute;left:-999px}
+.hinweis{font-weight:600}
 .senden{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}.senden span{flex:1 1 240px;font-size:16px}
 button.knopf{font:inherit;font-weight:600;cursor:pointer}
 .danke .knoepfe{margin-top:32px}
