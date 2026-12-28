@@ -93,14 +93,17 @@ details p{padding:0 48px 22px 0;max-width:38em}
 .projektliste{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:clamp(36px,5vw,60px)}
 .projektliste a{border-top:2px solid #000;padding:14px 0;font:700 22px/1.2 Familjen,sans-serif;letter-spacing:-.015em;text-decoration:none}
 .projektliste a:hover{text-decoration:underline;text-decoration-thickness:2px}
-.projekt{scroll-margin-top:-76px}
-.projektkopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;margin-bottom:clamp(24px,3vw,40px)}
-.projekt h2{font-size:clamp(38px,6.4vw,84px);line-height:1}
-.schau{display:block;position:relative;padding-right:clamp(26px,9vw,120px)}.schau.allein{padding-right:0}
+/* Zwei Projekte pro Reihe. Titel, Bild und Angaben liegen in beiden auf gleicher Höhe. */
+.projekte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.projekt{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:clamp(40px,4.5vw,60px) clamp(24px,3.2vw,40px)}
+.projekt:nth-child(odd){padding-left:var(--rand)}.projekt:nth-child(even){padding-right:var(--rand)}
+.projektkopf{margin-bottom:24px}.projektkopf p{margin-top:8px}
+.projekt h2{font-size:clamp(28px,3.5vw,44px);line-height:1.05}
+.schau{display:block;position:relative;padding-right:9%}.schau.allein{padding-right:0}
 .schau img{display:block;height:auto;border:2px solid currentColor}
 .gross{width:100%}
-.handy{position:absolute;right:0;bottom:-28px;width:21%;border-radius:clamp(8px,1.6vw,18px)}
-.angaben{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 48px;margin-top:56px;font-size:20px}
+.handy{position:absolute;right:0;bottom:-18px;width:21%;border-radius:clamp(8px,.9vw,12px)}
+.angaben{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:40px}
 .angaben p+p{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
 .ziel{font-size:17px;overflow-wrap:anywhere}
 .projekt .knopf{background:#000;border-color:#000;color:#fff}.projekt .knopf:hover{background:#fff;color:#000}
@@ -157,8 +160,9 @@ body{font-size:17px}.kopfraum{height:106px}.kopf .marke{padding-bottom:0}
 .drei{gap:28px}.gratis p{display:block}.gratis .hand{font-size:clamp(34px,11.5vw,54px);white-space:nowrap;display:inline-block;margin-bottom:6px}
 .nachricht,.kontakt dl div{grid-template-columns:minmax(0,1fr)}
 .kontakt{min-height:calc(100vh - 106px);min-height:calc(100svh - 106px)}
-.projektliste{grid-template-columns:repeat(2,minmax(0,1fr))}.projektliste a{font-size:19px}.handy{bottom:-18px}.angaben{margin-top:44px;font-size:18px}
+.projektliste{grid-template-columns:repeat(2,minmax(0,1fr))}.projektliste a{font-size:19px}
 }
+@media(max-width:680px){.projekte{grid-template-columns:minmax(0,1fr)}.projekte .projekt{padding:44px var(--rand)}.projekt h2{font-size:34px}}
 /* Auf niedrigen Bildschirmen steht der Pfeil rechts, damit er die Kontaktangaben nicht verdeckt. */
 @media(max-height:640px){.pfeil{align-self:flex-end}}
 @media(max-width:400px){.kopf nav a{font-size:clamp(15px,4.3vw,17px)}}
