@@ -156,3 +156,5 @@ body{font-size:17px}.kopfraum{height:106px}.kopf .marke{padding-bottom:0}
 .projektliste{grid-template-columns:repeat(2,minmax(0,1fr))}.projektliste a{font-size:19px}.handy{bottom:-18px}.angaben{margin-top:44px;font-size:18px}
 }
 @media(max-width:400px){.kopf nav a{font-size:clamp(15px,4.3vw,17px)}}
+/* Das Captcha ist fest 304 Pixel breit. */
+@media(max-width:340px){.g-recaptcha{transform:scale(.9);transform-origin:0 0}}
