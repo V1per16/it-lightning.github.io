@@ -8,6 +8,7 @@
 - Nach jeder Änderung: `node build.mjs` ausführen (es braucht keine Pakete). Netlify macht das nach jedem Commit auf `main` selbst (siehe `netlify.toml`) und veröffentlicht nur `public/`.
 - Logo: `zeichen.mjs` (Form), der Build schreibt daraus `public/logo.svg` in Blau und setzt es schwarz in die Leiste oben
 - Kontaktformular: Netlify empfängt es unter dem Namen `website-nachricht`. Dafür muss in Netlify unter «Forms» die Formularerkennung eingeschaltet sein, und unter «Submission notifications» die E-Mail-Benachrichtigung. Das Feld muss `email` heissen, damit eine Antwort auf die Benachrichtigung direkt an den Absender geht. Nach dem Absenden erscheint `danke.html`. Gegen Bots gibt es ein verstecktes Feld und das reCAPTCHA von Netlify. Netlify setzt es erst beim Veröffentlichen ein, lokal fehlt es.
-- Vor dem Aufschalten: `"oeffentlich": true` in `inhalt/daten.json` setzen, damit Google die Website anzeigen darf.
+- Google: `"oeffentlich": true` in `inhalt/daten.json` erlaubt Google, die Website anzuzeigen. Mit `false` wird sie wieder versteckt.
+- Alte Adressen wie `/webdev`: `netlify.toml` leitet sie auf die neuen Seiten weiter.
 
 Schriften (SIL Open Font License): Familjen Grotesk, Atkinson Hyperlegible Next, Reenie Beanie.
