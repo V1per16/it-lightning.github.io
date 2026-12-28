@@ -105,18 +105,22 @@ details p{padding:0 48px 22px 0;max-width:38em}
 .ziel{font-size:17px;overflow-wrap:anywhere}
 .projekt .knopf{background:#000;border-color:#000;color:#fff}.projekt .knopf:hover{background:#fff;color:#000}
 .dunkel .knopf{background:#fff;border-color:#fff;color:#000}.dunkel .knopf:hover{background:#000;border-color:#fff;color:#fff}
-.kontakt{background:var(--himmel);padding-top:clamp(36px,5vw,72px)}
+/* Füllt den Bildschirm, damit der Pfeil zum Formular immer an der unteren Kante steht. */
+.kontakt{background:var(--himmel);padding-block:clamp(36px,5vw,72px) 20px;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;flex-direction:column}
+.pfeil{position:sticky;bottom:20px;align-self:center;margin-top:auto;display:grid;place-items:center;flex:none;width:48px;height:48px;border:2px solid #000;border-radius:50%;background:#fff}
+.pfeil svg{width:22px}.pfeil:hover{background:#000;color:#fff}
 .kontakt h1{max-width:12em}.kontakt>p{margin-top:20px}
-.kontakt dl{margin:clamp(36px,5vw,64px) 0 0}
+.kontakt dl{margin:clamp(36px,5vw,64px) 0 28px}
 .kontakt dl div{border-top:2px solid #000;padding:16px 0 22px;display:grid;grid-template-columns:minmax(90px,1fr) 4fr;align-items:baseline}
 .kontakt dt{font-weight:400}
-.kontakt dd a{font:700 clamp(27px,6vw,76px)/1.1 Familjen,sans-serif;letter-spacing:-.03em;text-decoration:none}
+.kontakt dd a{display:inline-block;padding:6px 0;font:700 clamp(24px,4.2vw,54px)/1.1 Familjen,sans-serif;letter-spacing:-.03em;text-decoration:none}
 .kontakt dd a:hover{text-decoration:underline}
-.nachricht{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px clamp(32px,6vw,96px)}
+.nachricht{scroll-margin-top:-76px;padding-top:clamp(88px,8vw,112px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px clamp(32px,6vw,96px)}
 .nachricht form{display:grid;gap:22px}.nachricht label{display:block;font-weight:600;margin-bottom:6px}
 .nachricht input,.nachricht textarea{display:block;width:100%;padding:12px 16px;font:inherit;color:#000;background:#fff;border:2px solid #000;border-radius:8px}
 .nachricht textarea{resize:vertical;min-height:130px}
 .nachricht .falle{position:absolute;left:-999px}
+.hinweis{font-weight:600}
 .senden{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}.senden span{flex:1 1 240px;font-size:16px}
 button.knopf{font:inherit;font-weight:600;cursor:pointer}
 .danke .knoepfe{margin-top:32px}
@@ -152,6 +156,11 @@ body{font-size:17px}.kopfraum{height:106px}.kopf .marke{padding-bottom:0}
 .text{grid-template-columns:36px minmax(0,1fr)}.nr{grid-row:1;font-size:40px;line-height:.75}.text>p{grid-column:1/-1}.bild{padding:10px}
 .drei{gap:28px}.gratis p{display:block}.gratis .hand{font-size:clamp(34px,11.5vw,54px);white-space:nowrap;display:inline-block;margin-bottom:6px}
 .nachricht,.kontakt dl div{grid-template-columns:minmax(0,1fr)}
+.kontakt{min-height:calc(100vh - 106px);min-height:calc(100svh - 106px)}
 .projektliste{grid-template-columns:repeat(2,minmax(0,1fr))}.projektliste a{font-size:19px}.handy{bottom:-18px}.angaben{margin-top:44px;font-size:18px}
 }
+/* Auf niedrigen Bildschirmen steht der Pfeil rechts, damit er die Kontaktangaben nicht verdeckt. */
+@media(max-height:640px){.pfeil{align-self:flex-end}}
 @media(max-width:400px){.kopf nav a{font-size:clamp(15px,4.3vw,17px)}}
+/* Das Captcha ist fest 304 Pixel breit. */
+@media(max-width:340px){.g-recaptcha{transform:scale(.9);transform-origin:0 0}}

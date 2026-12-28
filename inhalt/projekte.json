@@ -6,7 +6,7 @@
     "link": "https://www.katharina-sulzer-platz.ch/",
     "linktext": "katharina-sulzer-platz.ch",
     "bild": "sulzerplatz",
-    "farbe": "#eccd22",
+    "farbe": "#cdac4b",
     "schrift": "#000"
   },
   {
@@ -16,7 +16,7 @@
     "link": "https://gain-a-tempo.netlify.app/",
     "linktext": "gain-a-tempo.netlify.app",
     "bild": "tempo",
-    "farbe": "#f27ba6",
+    "farbe": "#c67e93",
     "schrift": "#000"
   },
   {
@@ -36,7 +36,7 @@
     "link": "https://wanderungenschweiz.netlify.app/",
     "linktext": "wanderungenschweiz.netlify.app",
     "bild": "wandern",
-    "farbe": "#0b6b3f",
+    "farbe": "#2c5b45",
     "schrift": "#fff"
   }
 ]

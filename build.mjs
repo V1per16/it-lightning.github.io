@@ -45,7 +45,7 @@ const FRAGEN = [
 ];
 
 const huelle = (datei, titel, beschrieb, inhalt, verborgen = !d.oeffentlich) => {
-  const nav = [['index.html', 'Start', 'index.html'], ['index.html#ablauf', 'Ablauf', ''], ['preise.html', 'Preise', 'preise.html'], ['projekte.html', 'Projekte', 'projekte.html'], ['kontakt.html', 'Kontakt', 'kontakt.html']];
+  const nav = [['index.html', 'Home', 'index.html'], ['index.html#ablauf', 'Ablauf', ''], ['preise.html', 'Preise', 'preise.html'], ['projekte.html', 'Projekte', 'projekte.html'], ['kontakt.html', 'Kontakt', 'kontakt.html']];
   writeFileSync(new URL('public/' + datei, import.meta.url), `<!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -93,7 +93,7 @@ for (const art of ['pageswap', 'pagereveal']) addEventListener(art, () => {
   kopf.style.viewTransitionName = kopf.classList.contains('schwebt') ? 'none' : '';
 });
 addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('bereit'), 100));
-// Auf der Startseite führen Logo und «Start» ganz nach oben, ohne neu zu laden.
+// Auf der Startseite führen Logo und «Home» ganz nach oben, ohne neu zu laden.
 if (ablauf) for (const a of [kopf.querySelector('.marke'), startLink]) a.addEventListener('click', e => {
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
@@ -184,31 +184,36 @@ const adresse = d.adresse.map(esc).join('<br>');
 huelle('kontakt.html', `Kontakt | ${d.name}`, `${d.person} von ${d.name} erreichen: ${d.telefon}, ${d.email}.`, `
 <section class="kontakt"><h1>Rufen Sie mich an oder schreiben Sie mir</h1>
 <p>Sie erreichen direkt mich, ${d.person} ${d.nachname}.</p>
-<dl><div><dt>Telefon</dt><dd><a href="tel:${tel}">${d.telefon}</a></dd></div><div><dt>E-Mail</dt><dd><a href="mailto:${d.email}">${d.email.replace('@', '<wbr>@')}</a></dd></div></dl></section>
+<dl><div><dt>Telefon</dt><dd><a href="tel:${tel}">${d.telefon}</a></dd></div><div><dt>E-Mail</dt><dd><a href="mailto:${d.email}">${d.email.replace('@', '<wbr>@')}</a></dd></div></dl>
+<a class="pfeil" href="#nachricht" aria-label="Zum Formular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></section>
 <section class="nachricht" id="nachricht"><div><h2>Oder schreiben Sie gleich hier</h2><p class="lead">Möchten Sie einen Gratis-Entwurf, schreiben Sie mir den Namen und Ort Ihres Betriebs dazu.</p></div>
-<form name="website-nachricht" method="POST" action="/danke" data-netlify="true" netlify-honeypot="webseite">
-<input type="hidden" name="subject" value="Neue Nachricht über die Website"><input type="hidden" name="email">
+<form name="website-nachricht" method="POST" action="/danke" data-netlify="true" netlify-honeypot="webseite" data-netlify-recaptcha="true">
+<input type="hidden" name="subject" value="Neue Nachricht über die Website">
 <p class="falle"><label>Bitte leer lassen <input name="webseite" tabindex="-1" autocomplete="off"></label></p>
 <p><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></p>
-<p><label for="f-kontakt">Telefon oder E-Mail</label><input id="f-kontakt" name="kontakt" autocomplete="email" required></p>
+<p><label for="f-email">E-Mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></p>
+<p><label for="f-telefon">Telefon (optional)</label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel"></p>
 <p><label for="f-nachricht">Nachricht</label><textarea id="f-nachricht" name="nachricht" rows="6" required></textarea></p>
+<div data-netlify-recaptcha="true"></div>
+<p class="hinweis" role="alert" hidden>Bitte setzen Sie zuerst das Häkchen beim Captcha. Sehen Sie keines, rufen Sie mich an oder schreiben Sie mir eine E-Mail.</p>
 <p class="senden"><button class="knopf">Nachricht senden</button><span>Was mit Ihren Angaben geschieht, steht unter <a href="impressum.html#datenschutz">Datenschutz</a>.</span></p></form></section>
 <script>
-// Ist es eine E-Mail-Adresse, kann Simon die Benachrichtigung von Netlify direkt beantworten.
 document.querySelector('.nachricht form').addEventListener('submit', e => {
-  const wert = e.target.elements.kontakt.value.trim();
-  e.target.elements.email.value = /^\\S+@\\S+\\.\\S+$/.test(wert) ? wert : '';
+  // Ohne gelöstes Captcha lehnt Netlify die Nachricht ab, und der Text wäre weg.
+  const fehlt = !!document.querySelector('.g-recaptcha') && !e.target.elements['g-recaptcha-response']?.value;
+  document.querySelector('.hinweis').hidden = !fehlt;
+  if (fehlt) e.preventDefault();
 });
 </script>`);
 
 // Hierhin führt Netlify nach dem Absenden des Formulars.
 huelle('danke.html', `Danke | ${d.name}`, 'Ihre Nachricht ist angekommen.', `
-<section class="titelblock danke"><h1>Danke, Ihre Nachricht ist angekommen</h1><p>Ich melde mich persönlich bei Ihnen. Wenn es eilt, rufen Sie mich an: <a href="tel:${tel}">${d.telefon}</a></p>
+<section class="titelblock danke"><h1>Danke, Ihre Nachricht ist angekommen</h1><p>Ich melde mich bei Ihnen. Wenn es eilt, rufen Sie mich an: <a href="tel:${tel}">${d.telefon}</a></p>
 <p class="knoepfe"><a class="knopf" href="index.html">Zur Startseite</a></p></section>`, true);
 
 huelle('impressum.html', `Impressum und Datenschutz | ${d.name}`, `Impressum und Datenschutz von ${d.name}.`, `
 <section class="recht"><h1>Impressum und Datenschutz</h1><h2>Impressum</h2><p>${d.person} ${d.nachname} (${d.name})<br>${adresse}</p><p>${d.telefon}<br>${d.email}</p>
-<h2 id="datenschutz">Datenschutz</h2><p>Diese Website setzt keine Cookies und misst nicht, wer sie besucht. Schriften und Bilder liegen auf demselben Server wie die Website.</p><p>Beim Aufruf einer Seite speichert der Hosting-Anbieter Netlify (USA) technische Angaben wie IP-Adresse und Uhrzeit, damit die Website sicher läuft.</p><p>Auch das Kontaktformular läuft über Netlify. Der Anbieter speichert Ihren Namen, Ihre Telefonnummer oder E-Mail-Adresse und Ihre Nachricht in den USA, lässt sie vom Dienst Akismet auf Spam prüfen und schickt sie mir per E-Mail. Möchten Sie das nicht, rufen Sie mich an oder schreiben Sie mir direkt.</p><p>Wenn Sie anrufen oder schreiben, brauche ich Ihre Angaben nur, um Ihnen zu antworten und einen Auftrag auszuführen. Sie können jederzeit fragen, was ich gespeichert habe, und verlangen, dass ich es lösche.</p></section>`);
+<h2 id="datenschutz">Datenschutz</h2><p>Diese Website misst nicht, wer sie besucht. Cookies gibt es nur beim Captcha auf der Kontaktseite. Schriften und Bilder liegen auf demselben Server wie die Website.</p><p>Beim Aufruf einer Seite speichert der Hosting-Anbieter Netlify (USA) technische Angaben wie IP-Adresse und Uhrzeit, damit die Website sicher läuft.</p><p>Auch das Kontaktformular läuft über Netlify. Der Anbieter speichert Ihren Namen, Ihre E-Mail-Adresse, Ihre Nachricht und, falls Sie sie angeben, Ihre Telefonnummer in den USA, lässt sie vom Dienst Akismet auf Spam prüfen und schickt sie mir per E-Mail. Möchten Sie das nicht, rufen Sie mich an oder schreiben Sie mir direkt.</p><p>Gegen automatische Nachrichten schützt auf der Kontaktseite das Captcha reCAPTCHA von Google (USA). Sobald Sie die Seite öffnen, erhält Google Angaben wie Ihre IP-Adresse, Ihren Browser und Ihr Verhalten auf der Seite und setzt ein Cookie. So wird geprüft, ob ein Mensch das Formular ausfüllt.</p><p>Wenn Sie anrufen oder schreiben, brauche ich Ihre Angaben nur, um Ihnen zu antworten und einen Auftrag auszuführen. Sie können jederzeit fragen, was ich gespeichert habe, und verlangen, dass ich es lösche.</p></section>`);
 if (agb) huelle('agb.html', `AGB | ${d.name}`, `Allgemeine Geschäftsbedingungen von ${d.name}.`, `<section class="recht">${md(agb)}</section>`);
 writeFileSync(new URL('public/logo.svg', import.meta.url), zeichen('#6590da'));
 console.log('Fertig: public/');
