@@ -1,0 +1,13 @@
+# Website von IT-Lightning
+
+- Name, Telefon, E-Mail und Adresse: `inhalt/daten.json`
+- Preise: `inhalt/preise.json`
+- AGB: `inhalt/agb.md`. `#` ist der Haupttitel, `##` ein Abschnitt, `- ` ein Listenpunkt, eine Leerzeile trennt Absätze.
+- Projekte: `inhalt/projekte.json`. Kopiere einen Block und lege zwei Bilder in `public/bilder/` ab: `NAME-gross.jpg` (1280 x 808) und `NAME-handy.jpg` (692 x 1497). Setze dann `"bild": "NAME"`. Das Handybild ist freiwillig. `farbe` ist der Hintergrund des Projekts, `schrift` die Textfarbe (`#000` oder `#fff`).
+- Texte: `build.mjs`. Zeichnungen: `zeichnungen.mjs`. Aussehen: `public/stil.css`.
+- Nach jeder Änderung: `node build.mjs` ausführen (es braucht keine Pakete). Netlify macht das nach jedem Commit auf `main` selbst (siehe `netlify.toml`) und veröffentlicht nur `public/`.
+- Logo: `zeichen.mjs` (Form), der Build schreibt daraus `public/logo.svg` in Blau und setzt es schwarz in die Leiste oben
+- Kontaktformular: Netlify empfängt es unter dem Namen `website-nachricht`. Dafür muss in Netlify unter «Forms» die Formularerkennung eingeschaltet sein, und unter «Submission notifications» die E-Mail-Benachrichtigung. Nach dem Absenden erscheint `danke.html`.
+- Vor dem Aufschalten: `"oeffentlich": true` in `inhalt/daten.json` setzen, damit Google die Website anzeigen darf.
+
+Schriften (SIL Open Font License): Familjen Grotesk, Atkinson Hyperlegible Next, Reenie Beanie.

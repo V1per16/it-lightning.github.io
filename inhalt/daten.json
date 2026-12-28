@@ -1,0 +1,14 @@
+{
+  "name": "IT-Lightning",
+  "person": "Simon",
+  "nachname": "Löhrer",
+  "telefon": "077 442 04 15",
+  "email": "info@it-lightning.ch",
+  "ort": "Winterthur",
+  "adresse": [
+    "c/o YingDesign GmbH",
+    "Katharina-Sulzer-Platz 12",
+    "8400 Winterthur"
+  ],
+  "oeffentlich": false
+}
