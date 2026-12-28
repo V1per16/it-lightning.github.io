@@ -110,7 +110,7 @@ details p{padding:0 48px 22px 0;max-width:38em}
 .kontakt dl{margin:clamp(36px,5vw,64px) 0 0}
 .kontakt dl div{border-top:2px solid #000;padding:16px 0 22px;display:grid;grid-template-columns:minmax(90px,1fr) 4fr;align-items:baseline}
 .kontakt dt{font-weight:400}
-.kontakt dd a{font:700 clamp(27px,6vw,76px)/1.1 Familjen,sans-serif;letter-spacing:-.03em;text-decoration:none}
+.kontakt dd a{display:inline-block;padding:6px 0;font:700 clamp(24px,4.2vw,54px)/1.1 Familjen,sans-serif;letter-spacing:-.03em;text-decoration:none}
 .kontakt dd a:hover{text-decoration:underline}
 .nachricht{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px clamp(32px,6vw,96px)}
 .nachricht form{display:grid;gap:22px}.nachricht label{display:block;font-weight:600;margin-bottom:6px}
