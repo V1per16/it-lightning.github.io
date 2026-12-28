@@ -175,9 +175,9 @@ ${aufruf}`);
 huelle('projekte.html', `Projekte | ${d.name}`, `Websites, die ${d.person} von ${d.name} gebaut hat.`, `
 <section class="titelblock"><h1>Websites, die ich gebaut habe</h1><p>Diese Websites sind online. Öffnen Sie sie und schauen Sie sich um.</p>
 <nav class="projektliste" aria-label="Projekte">${projekte.map(p => `<a href="#${p.bild}">${esc(p.titel)}</a>`).join('')}</nav></section>
-${projekte.map(p => `<section class="projekt${p.schrift === '#fff' ? ' dunkel' : ''}" id="${p.bild}" style="background:${esc(p.farbe)};color:${esc(p.schrift)}"><div class="projektkopf"><h2>${esc(p.titel)}</h2><p>${esc(p.art)}</p></div>
+<div class="projekte">${projekte.map(p => `<section class="projekt" id="${p.bild}"><div class="projektkopf"><h2>${esc(p.titel)}</h2><p>${esc(p.art)}</p></div>
 <a class="schau${gibt(p.bild + '-handy') ? '' : ' allein'}" href="${esc(p.link)}" tabindex="-1" aria-hidden="true"><img class="gross" src="bilder/${p.bild}-gross.jpg" width="1280" height="808" alt="">${gibt(p.bild + '-handy') ? `<img class="handy" src="bilder/${p.bild}-handy.jpg" width="692" height="1497" alt="">` : ''}</a>
-<div class="angaben"><p>${esc(p.text)}</p><p><span class="ziel">${esc(p.linktext)}</span><a class="knopf" href="${esc(p.link)}">Website öffnen</a></p></div></section>`).join('\n')}
+<div class="angaben"><p>${esc(p.text)}</p><p><span class="ziel">${esc(p.linktext)}</span><a class="knopf" href="${esc(p.link)}">Website öffnen</a></p></div></section>`).join('\n')}</div>
 ${aufruf}`);
 
 const adresse = d.adresse.map(esc).join('<br>');
