@@ -22,19 +22,17 @@
 <dl><div><dt>Telefon</dt><dd><a href="tel:+41774420415">077 442 04 15</a></dd></div><div><dt>E-Mail</dt><dd><a href="mailto:info@it-lightning.ch">info<wbr>@it-lightning.ch</a></dd></div></dl></section>
 <section class="nachricht" id="nachricht"><div><h2>Oder schreiben Sie gleich hier</h2><p class="lead">Möchten Sie einen Gratis-Entwurf, schreiben Sie mir den Namen und Ort Ihres Betriebs dazu.</p></div>
 <form name="website-nachricht" method="POST" action="/danke" data-netlify="true" netlify-honeypot="webseite" data-netlify-recaptcha="true">
-<input type="hidden" name="subject" value="Neue Nachricht über die Website"><input type="hidden" name="email">
+<input type="hidden" name="subject" value="Neue Nachricht über die Website">
 <p class="falle"><label>Bitte leer lassen <input name="webseite" tabindex="-1" autocomplete="off"></label></p>
 <p><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></p>
-<p><label for="f-kontakt">Telefon oder E-Mail</label><input id="f-kontakt" name="kontakt" autocomplete="email" required></p>
+<p><label for="f-email">E-Mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></p>
+<p><label for="f-telefon">Telefon (freiwillig)</label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel"></p>
 <p><label for="f-nachricht">Nachricht</label><textarea id="f-nachricht" name="nachricht" rows="6" required></textarea></p>
 <div data-netlify-recaptcha="true"></div>
 <p class="hinweis" role="alert" hidden>Bitte setzen Sie zuerst das Häkchen beim Captcha. Sehen Sie keines, rufen Sie mich an oder schreiben Sie mir eine E-Mail.</p>
 <p class="senden"><button class="knopf">Nachricht senden</button><span>Was mit Ihren Angaben geschieht, steht unter <a href="impressum.html#datenschutz">Datenschutz</a>.</span></p></form></section>
 <script>
-// Ist es eine E-Mail-Adresse, kann Simon die Benachrichtigung von Netlify direkt beantworten.
 document.querySelector('.nachricht form').addEventListener('submit', e => {
-  const wert = e.target.elements.kontakt.value.trim();
-  e.target.elements.email.value = /^\S+@\S+\.\S+$/.test(wert) ? wert : '';
   // Ohne gelöstes Captcha lehnt Netlify die Nachricht ab, und der Text wäre weg.
   const fehlt = !!document.querySelector('.g-recaptcha') && !e.target.elements['g-recaptcha-response']?.value;
   document.querySelector('.hinweis').hidden = !fehlt;
