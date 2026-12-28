@@ -45,7 +45,7 @@ const FRAGEN = [
 ];
 
 const huelle = (datei, titel, beschrieb, inhalt, verborgen = !d.oeffentlich) => {
-  const nav = [['index.html', 'Start', 'index.html'], ['index.html#ablauf', 'Ablauf', ''], ['preise.html', 'Preise', 'preise.html'], ['projekte.html', 'Projekte', 'projekte.html'], ['kontakt.html', 'Kontakt', 'kontakt.html']];
+  const nav = [['index.html', 'Home', 'index.html'], ['index.html#ablauf', 'Ablauf', ''], ['preise.html', 'Preise', 'preise.html'], ['projekte.html', 'Projekte', 'projekte.html'], ['kontakt.html', 'Kontakt', 'kontakt.html']];
   writeFileSync(new URL('public/' + datei, import.meta.url), `<!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -93,7 +93,7 @@ for (const art of ['pageswap', 'pagereveal']) addEventListener(art, () => {
   kopf.style.viewTransitionName = kopf.classList.contains('schwebt') ? 'none' : '';
 });
 addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('bereit'), 100));
-// Auf der Startseite führen Logo und «Start» ganz nach oben, ohne neu zu laden.
+// Auf der Startseite führen Logo und «Home» ganz nach oben, ohne neu zu laden.
 if (ablauf) for (const a of [kopf.querySelector('.marke'), startLink]) a.addEventListener('click', e => {
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
@@ -191,7 +191,7 @@ huelle('kontakt.html', `Kontakt | ${d.name}`, `${d.person} von ${d.name} erreich
 <p class="falle"><label>Bitte leer lassen <input name="webseite" tabindex="-1" autocomplete="off"></label></p>
 <p><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></p>
 <p><label for="f-email">E-Mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></p>
-<p><label for="f-telefon">Telefon (freiwillig)</label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel"></p>
+<p><label for="f-telefon">Telefon (optional)</label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel"></p>
 <p><label for="f-nachricht">Nachricht</label><textarea id="f-nachricht" name="nachricht" rows="6" required></textarea></p>
 <div data-netlify-recaptcha="true"></div>
 <p class="hinweis" role="alert" hidden>Bitte setzen Sie zuerst das Häkchen beim Captcha. Sehen Sie keines, rufen Sie mich an oder schreiben Sie mir eine E-Mail.</p>
