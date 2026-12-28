@@ -184,7 +184,8 @@ const adresse = d.adresse.map(esc).join('<br>');
 huelle('kontakt.html', `Kontakt | ${d.name}`, `${d.person} von ${d.name} erreichen: ${d.telefon}, ${d.email}.`, `
 <section class="kontakt"><h1>Rufen Sie mich an oder schreiben Sie mir</h1>
 <p>Sie erreichen direkt mich, ${d.person} ${d.nachname}.</p>
-<dl><div><dt>Telefon</dt><dd><a href="tel:${tel}">${d.telefon}</a></dd></div><div><dt>E-Mail</dt><dd><a href="mailto:${d.email}">${d.email.replace('@', '<wbr>@')}</a></dd></div></dl></section>
+<dl><div><dt>Telefon</dt><dd><a href="tel:${tel}">${d.telefon}</a></dd></div><div><dt>E-Mail</dt><dd><a href="mailto:${d.email}">${d.email.replace('@', '<wbr>@')}</a></dd></div></dl>
+<a class="pfeil" href="#nachricht" aria-label="Zum Formular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></section>
 <section class="nachricht" id="nachricht"><div><h2>Oder schreiben Sie gleich hier</h2><p class="lead">Möchten Sie einen Gratis-Entwurf, schreiben Sie mir den Namen und Ort Ihres Betriebs dazu.</p></div>
 <form name="website-nachricht" method="POST" action="/danke" data-netlify="true" netlify-honeypot="webseite" data-netlify-recaptcha="true">
 <input type="hidden" name="subject" value="Neue Nachricht über die Website">
