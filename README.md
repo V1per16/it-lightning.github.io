@@ -3,7 +3,7 @@
 - Name, Telefon, E-Mail und Adresse: `inhalt/daten.json`
 - Preise: `inhalt/preise.json`
 - AGB: `inhalt/agb.md`. `#` ist der Haupttitel, `##` ein Abschnitt, `- ` ein Listenpunkt, eine Leerzeile trennt Absätze.
-- Projekte: `inhalt/projekte.json`. Kopiere einen Block und lege zwei Bilder in `public/bilder/` ab: `NAME-gross.jpg` (1280 x 808) und `NAME-handy.jpg` (692 x 1497). Setze dann `"bild": "NAME"`. Das Handybild ist freiwillig. `farbe` ist der Hintergrund des Projekts, `schrift` die Textfarbe (`#000` oder `#fff`).
+- Projekte: `inhalt/projekte.json`. Kopiere einen Block und lege zwei Bilder in `public/bilder/` ab: `NAME-gross.jpg` (1280 x 808) und `NAME-handy.jpg` (692 x 1497). Setze dann `"bild": "NAME"`. Das Handybild ist freiwillig.
 - Texte: `build.mjs`. Zeichnungen: `zeichnungen.mjs`. Aussehen: `public/stil.css`.
 - Nach jeder Änderung: `node build.mjs` ausführen (es braucht keine Pakete). Netlify macht das nach jedem Commit auf `main` selbst (siehe `netlify.toml`) und veröffentlicht nur `public/`.
 - Logo: `zeichen.mjs` (Form), der Build schreibt daraus `public/logo.svg` in Blau und setzt es schwarz in die Leiste oben

@@ -5,9 +5,7 @@
     "text": "Anreise, Geschäfte und Geschichte an einem Ort.",
     "link": "https://www.katharina-sulzer-platz.ch/",
     "linktext": "katharina-sulzer-platz.ch",
-    "bild": "sulzerplatz",
-    "farbe": "#cdac4b",
-    "schrift": "#000"
+    "bild": "sulzerplatz"
   },
   {
     "titel": "Gain a Tempo",
@@ -15,9 +13,7 @@
     "text": "Schach lernen, Aufgaben lösen und gegen den Computer spielen.",
     "link": "https://gain-a-tempo.netlify.app/",
     "linktext": "gain-a-tempo.netlify.app",
-    "bild": "tempo",
-    "farbe": "#c67e93",
-    "schrift": "#000"
+    "bild": "tempo"
   },
   {
     "titel": "Mein Portfolio",
@@ -25,9 +21,7 @@
     "text": "Meine Projekte und Fotos, auf Englisch.",
     "link": "https://sim0n-portfolio.netlify.app/",
     "linktext": "sim0n-portfolio.netlify.app",
-    "bild": "portfolio",
-    "farbe": "#14181f",
-    "schrift": "#fff"
+    "bild": "portfolio"
   },
   {
     "titel": "Wanderungen Schweiz",
@@ -35,8 +29,6 @@
     "text": "Meine Touren mit Strecke, Zeit und Schwierigkeit.",
     "link": "https://wanderungenschweiz.netlify.app/",
     "linktext": "wanderungenschweiz.netlify.app",
-    "bild": "wandern",
-    "farbe": "#2c5b45",
-    "schrift": "#fff"
+    "bild": "wandern"
   }
 ]
