@@ -138,7 +138,7 @@ details[open] summary::after{background-size:100% 1.5px,1.5px 0}
 summary:hover{color:var(--blau)}
 details p{padding:0 48px 24px 0;max-width:38em;color:var(--leise)}
 
-.aufruf{background:var(--nacht);color:#fff}.aufruf h2{max-width:18em}.aufruf p{margin-top:16px;color:#c9d5e3}
+.aufruf{background:var(--nacht);color:#fff}.aufruf p{margin-top:16px;color:#c9d5e3}
 .aufruf .knoepfe{margin-top:30px}.aufruf .knopf{background:#fff;color:var(--tinte);border-color:#fff}
 .aufruf .knopf:hover{background:#d5e1f1;border-color:#d5e1f1}
 .aufruf .knopf.hell{background:transparent;color:#fff;border-color:#7289a5}.aufruf .knopf.hell:hover{border-color:#fff}

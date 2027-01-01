@@ -135,7 +135,7 @@ for (const art of ['pointerdown', 'keydown']) addEventListener(art, anhalten);
 </html>
 `);
 };
-const aufruf = `<section class="aufruf"><h2>Sehen Sie Ihre neue Website, bevor Sie sich entscheiden</h2><p>Ich gestalte eine erste Seite für Ihren Betrieb. Der Entwurf ist kostenlos und verpflichtet Sie zu nichts.</p><p class="knoepfe"><a class="knopf" href="kontakt.html#nachricht">Kostenlosen Entwurf anfragen</a><a class="knopf hell" href="tel:${tel}">${d.telefon} anrufen</a></p></section>`;
+const aufruf = `<section class="aufruf"><h2>Soll ich Ihnen einen Entwurf machen?</h2><p>Schreiben Sie mir oder rufen Sie an. Der Entwurf ist kostenlos und verpflichtet Sie zu nichts.</p><p class="knoepfe"><a class="knopf" href="kontakt.html#nachricht">Kostenlosen Entwurf anfragen</a><a class="knopf hell" href="tel:${tel}">${d.telefon} anrufen</a></p></section>`;
 
 // Desktop- und Handybild eines Projekts, für die Projektseite und die Startseite.
 const schau = (p, link, extra = '') => `<a class="schau${gibt(p.bild + '-handy') ? '' : ' allein'}" href="${esc(link)}" tabindex="-1" aria-hidden="true"><img class="gross" src="bilder/${p.bild}-gross.jpg" width="1280" height="808" alt=""${extra}>${gibt(p.bild + '-handy') ? `<img class="handy" src="bilder/${p.bild}-handy.jpg" width="692" height="1497" alt=""${extra}>` : ''}</a>`;
