@@ -23,7 +23,7 @@ const md = t => t.trim().split(/\n\s*\n/).flatMap(b => b.split(/\n(?=#)|(?<=^#.*
 const chf = n => 'CHF&#160;' + String(n).replace(/\B(?=(\d{3})+$)/g, '’');
 const tel = '+41' + d.telefon.replace(/\D/g, '').replace(/^0/, '');
 const mail = (betreff, text = '') => `mailto:${d.email}?subject=${encodeURIComponent(betreff)}${text ? '&amp;body=' + encodeURIComponent(text) : ''}`;
-const entwurfMail = mail('Gratis-Entwurf für meinen Betrieb', 'Guten Tag\n\nIch hätte gerne einen Gratis-Entwurf.\n\nBetrieb:\nOrt:\nBisherige Website, falls vorhanden:\nDas ist mir wichtig:\nTelefon:\n');
+const entwurfMail = mail('Kostenloser Entwurf für meinen Betrieb', 'Guten Tag\n\nIch hätte gerne einen kostenlosen Entwurf.\n\nBetrieb:\nOrt:\nBisherige Website, falls vorhanden:\nDas ist mir wichtig:\nTelefon:\n');
 
 const S = [
   ['Telefonat', 'Wir telefonieren', 'Ich frage, was Ihr Betrieb macht und was Ihre Kundschaft online finden soll. Das dauert ein paar Minuten.'],
@@ -36,7 +36,7 @@ const S = [
   ['Online', 'Ihre Website geht online', 'Nach der zweiten Hälfte des Preises schalte ich die Website unter Ihrer Adresse auf und prüfe sie auf Handy und Computer. Danach bekommen Sie alle Dateien und Zugänge.'],
 ];
 const FRAGEN = [
-  ['Was kostet eine Website?', `Eine einzelne Seite ${chf(P.pakete[0].preis)}, eine Website mit bis zu 5 Seiten ${chf(P.pakete[1].preis)}. Sie bekommen den Fixpreis schriftlich, bevor Sie sich entscheiden. Entwurf und Offerte sind gratis.`],
+  ['Was kostet eine Website?', `Eine einzelne Seite ${chf(P.pakete[0].preis)}, eine Website mit bis zu 5 Seiten ${chf(P.pakete[1].preis)}. Sie bekommen den Fixpreis schriftlich, bevor Sie sich entscheiden. Entwurf und Offerte sind kostenlos.`],
   ['Und wenn mir der Entwurf nicht gefällt?', 'Dann sagen Sie es mir. Ich lösche ihn, und Sie zahlen nichts.'],
   ['Was kostet es nachher?', 'Eine Website braucht eine Internetadresse (Domain) und einen Platz im Netz (Hosting). Beides kostet jedes Jahr etwas. Die Beträge stehen in der Offerte. Änderungen zahlen Sie nach Aufwand oder über die freiwillige Betreuung.'],
   ['Was passiert, wenn Sie aufhören?', 'Ihre Website läuft weiter. Sie haben alle Dateien und Zugänge und können mit jemand anderem weitermachen. Ist die Website noch nicht fertig und kann ich sie auch 30 Tage nach der vereinbarten Lieferzeit nicht liefern, dürfen Sie zurücktreten und bekommen Ihre Anzahlung ganz zurück.'],
@@ -138,7 +138,7 @@ for (const art of ['pointerdown', 'keydown']) addEventListener(art, anhalten);
 </html>
 `);
 };
-const aufruf = `<section class="aufruf"><h2>Soll ich Ihnen einen Entwurf machen?</h2><p>Rufen Sie an oder schreiben Sie mir. Der Entwurf ist gratis und verpflichtet Sie zu nichts.</p><p class="knoepfe"><a class="knopf" href="tel:${tel}">${d.telefon} anrufen</a><a class="knopf hell" href="${entwurfMail}">E-Mail schreiben</a></p></section>`;
+const aufruf = `<section class="aufruf"><h2>Soll ich Ihnen einen Entwurf machen?</h2><p>Rufen Sie an oder schreiben Sie mir. Der Entwurf ist kostenlos und verpflichtet Sie zu nichts.</p><p class="knoepfe"><a class="knopf" href="tel:${tel}">${d.telefon} anrufen</a><a class="knopf hell" href="${entwurfMail}">E-Mail schreiben</a></p></section>`;
 
 // Desktop- und Handybild eines Projekts, für die Projektseite und die Startseite.
 const schau = (p, link, extra = '') => `<a class="schau${gibt(p.bild + '-handy') ? '' : ' allein'}" href="${esc(link)}" tabindex="-1" aria-hidden="true"><img class="gross" src="bilder/${p.bild}-gross.jpg" width="1280" height="808" alt=""${extra}>${gibt(p.bild + '-handy') ? `<img class="handy" src="bilder/${p.bild}-handy.jpg" width="692" height="1497" alt=""${extra}>` : ''}</a>`;
@@ -153,7 +153,7 @@ const KURZ = [
   ['Ich baue Ihre Website', 'Sie schicken mir Stichworte und Fotos und korrigieren. Online geht sie erst, wenn Sie zugestimmt haben.'],
 ];
 const H = projekte[0];
-huelle('index.html', `${d.name}: Websites für Betriebe in ${d.ort}`, `Websites für kleine Betriebe in ${d.ort} und Umgebung. Zum Fixpreis, mit Gratis-Entwurf.`, `
+huelle('index.html', `${d.name}: Websites für Betriebe in ${d.ort}`, `Websites für kleine Betriebe in ${d.ort} und Umgebung. Zum Fixpreis, mit kostenlosem Entwurf.`, `
 <script>
 // Alte Links auf einen einzelnen Schritt führen auf die Ablauf-Seite.
 if (/^#schritt-[1-8]$/.test(location.hash)) location.replace('ablauf.html' + location.hash);
@@ -165,7 +165,7 @@ if (/^#schritt-[1-8]$/.test(location.hash)) location.replace('ablauf.html' + loc
 <figcaption><span><strong>${esc(H.titel)}</strong><br>${esc(H.art)}</span><a href="${esc(H.link)}">Website öffnen</a></figcaption></figure></section>
 
 <section class="kurz" id="ablauf"><h2>So kommen Sie zu Ihrer Website</h2>
-<div class="weg"><p class="frist"><span class="hand">bis hierher gratis</span>${linie}</p>
+<div class="weg"><p class="frist"><span class="hand">bis hierher kostenlos</span>${linie}</p>
 <ol>${KURZ.map(([t, x]) => `<li><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol></div>
 <p class="knoepfe"><a class="knopf hell" href="ablauf.html">Alle acht Schritte ansehen</a></p></section>
 
@@ -189,7 +189,7 @@ huelle('ablauf.html', `Ablauf | ${d.name}`, `Vom ersten Telefonat bis zur fertig
 <section class="ablauf" id="ablauf">
 <nav class="sprungliste" aria-label="Schritte">${S.map((s, i) => `<a href="#schritt-${i + 1}"><b>${i + 1}</b><span>${s[0]}</span></a>`).join('')}</nav>
 <ol class="schritte">${S.slice(0, 4).map(schritt).join('\n')}</ol>
-<div class="gratis">${linie}<p><span class="hand">bis hierher gratis</span> Erst wenn wir den Vertrag unterschreiben, kostet es etwas.</p></div>
+<div class="gratis">${linie}<p><span class="hand">bis hierher kostenlos</span> Erst wenn wir den Vertrag unterschreiben, kostet es etwas.</p></div>
 <ol class="schritte" start="5">${S.slice(4).map((s, i) => schritt(s, i + 4)).join('\n')}</ol>
 <p class="erfunden">Die Velowerkstatt in den Bildern ist erfunden.</p></section>
 ${aufruf}`);
@@ -222,7 +222,7 @@ huelle('kontakt.html', `Kontakt | ${d.name}`, `${d.person} von ${d.name} erreich
 <p>Sie erreichen direkt mich, ${d.person} ${d.nachname}.</p>
 <dl><div><dt>Telefon</dt><dd><a href="tel:${tel}">${d.telefon}</a></dd></div><div><dt>E-Mail</dt><dd><a href="mailto:${d.email}">${d.email.replace('@', '<wbr>@')}</a></dd></div></dl>
 <a class="pfeil" href="#nachricht" aria-label="Zum Formular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></section>
-<section class="nachricht" id="nachricht"><div><h2>Oder schreiben Sie gleich hier</h2><p class="lead">Möchten Sie einen Gratis-Entwurf, schreiben Sie mir den Namen und Ort Ihres Betriebs dazu.</p></div>
+<section class="nachricht" id="nachricht"><div><h2>Oder schreiben Sie gleich hier</h2><p class="lead">Möchten Sie einen kostenlosen Entwurf, schreiben Sie mir den Namen und Ort Ihres Betriebs dazu.</p></div>
 <form name="website-nachricht" method="POST" action="/danke" data-netlify="true" netlify-honeypot="webseite" data-netlify-recaptcha="true">
 <input type="hidden" name="subject" value="Neue Nachricht über die Website">
 <p class="falle"><label>Bitte leer lassen <input name="webseite" tabindex="-1" autocomplete="off"></label></p>

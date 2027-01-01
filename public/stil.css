@@ -190,7 +190,7 @@ body{font-size:17px}.kopf nav,.schwebt nav{gap:clamp(10px,3.6vw,26px)}.kopf.schw
 .liste li{grid-template-columns:minmax(0,1fr)}.liste strong{text-align:left;margin-top:8px}
 .held h1{font-size:clamp(40px,11vw,64px)}
 .schaufenster{padding-right:13%}.fenster p{padding:6px 12px;font-size:13px}.fenster img{aspect-ratio:1280/808}.schaufenster .handy{width:23%;bottom:-22px}figcaption{margin-top:36px;padding-right:0}
-/* Kurzer Ablauf untereinander, das «gratis» steht nach dem dritten Schritt. */
+/* Kurzer Ablauf untereinander, das «kostenlos» steht nach dem dritten Schritt. */
 .weg{display:grid}.weg ol{display:contents}.weg li{padding:20px 0}.weg li+li{border-top:1px solid var(--linie)}
 .weg li:nth-child(-n+3){order:1}.weg .frist{order:2;width:100%}.weg li:nth-child(4){order:3;border:0}.frist .linie{margin-bottom:4px}
 .frist{display:flex;flex-direction:column-reverse}.frist .hand{text-align:left;transform-origin:0 0;margin-top:6px}
@@ -199,7 +199,7 @@ body{font-size:17px}.kopf nav,.schwebt nav{gap:clamp(10px,3.6vw,26px)}.kopf.schw
 .sprungliste a{justify-content:center;padding:0}.sprungliste::before{top:3px;left:3px;right:3px}.sprungliste b{width:auto}
 .sprungliste span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .text{grid-template-columns:32px minmax(0,1fr)}.nr{grid-row:1;font-size:32px;line-height:.85}.text>p{grid-column:1/-1}.bild{padding:10px}
-.drei{gap:28px}.gratis p{display:block}.gratis .hand{font-size:clamp(34px,11.5vw,50px);white-space:nowrap;display:inline-block;margin-bottom:6px}
+.drei{gap:28px}.gratis p{display:block}.gratis .hand{font-size:clamp(24px,10vw,50px);white-space:nowrap;display:inline-block;margin-bottom:6px}
 .nachricht,.kontakt dl div{grid-template-columns:minmax(0,1fr)}
 /* Auf hohen Bildschirmen nicht ganz füllen, sonst bleibt zu viel leere Fläche. Der Rest verteilt sich über und unter den Kontaktangaben, statt sich unten zu sammeln. */
 .kontakt{min-height:min(640px,calc(100svh - 76px))}.kontakt dl{margin-block:auto}.kontakt>p{margin-bottom:28px}.pfeil{margin-top:28px}
