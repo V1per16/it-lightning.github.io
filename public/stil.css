@@ -113,7 +113,7 @@ dt{font-weight:600}.frei dd{color:var(--leise)}
 .karten .empfohlen{border-color:var(--blau);border-radius:0 0 8px 8px}
 .karten .rat{position:absolute;left:-1px;right:-1px;bottom:100%;padding:6px 28px;background:var(--blau);color:#fff;border-radius:8px 8px 0 0;font-size:16px;font-weight:500}
 .umschalter{display:none}
-.ab{margin-top:18px;font-size:16px;color:var(--leise)}
+.ab{margin-top:14px;font-size:16px;color:var(--leise)}
 .dabei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px 40px;margin-top:64px}.dabei h2{font-size:24px}
 .dabei ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 .dabei li{padding:13px 0;border-bottom:1px solid var(--linie)}
