@@ -15,7 +15,7 @@
       "fuer": "Wenn Sie Ihr Angebot und Ihren Betrieb näher vorstellen möchten.",
       "text": "Zum Beispiel Start, Angebot, Preise, Über uns und Kontakt.",
       "lieferzeit": "3 bis 4 Wochen",
-      "empfohlen": true
+      "vorausgewaehlt": true
     },
     {
       "name": "Bis 10 Seiten",
