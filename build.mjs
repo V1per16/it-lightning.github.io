@@ -44,6 +44,8 @@ const FRAGEN = [
   ['Kann ich das nicht selber machen?', 'Doch, mit einem Baukasten wie Wix geht das. Es braucht einfach Ihre Zeit, am Anfang und bei jeder Änderung. Bei mir schauen Sie nur das Ergebnis an.'],
 ];
 
+// Für die Linkvorschau in WhatsApp, LinkedIn usw. braucht es die volle Adresse. Vorlage des Bildes: vorschaubild.html
+const SEITE = 'https://it-lightning.ch';
 const huelle = (datei, titel, beschrieb, inhalt, verborgen = !d.oeffentlich) => {
   const nav = [['index.html', 'Home', 'index.html'], ['index.html#ablauf', 'Ablauf', ''], ['preise.html', 'Preise', 'preise.html'], ['projekte.html', 'Projekte', 'projekte.html'], ['kontakt.html', 'Kontakt', 'kontakt.html']];
   writeFileSync(new URL('public/' + datei, import.meta.url), `<!DOCTYPE html>
@@ -53,6 +55,17 @@ const huelle = (datei, titel, beschrieb, inhalt, verborgen = !d.oeffentlich) => 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${titel}</title>
 <meta name="description" content="${beschrieb}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${d.name}">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="${titel}">
+<meta property="og:description" content="${beschrieb}">
+<meta property="og:url" content="${SEITE}/${datei.replace(/(index)?\.html$/, '')}">
+<meta property="og:image" content="${SEITE}/bilder/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${d.name}: Wer Sie sucht, soll Sie auch finden.">
+<meta name="twitter:card" content="summary_large_image">
 ${verborgen ? '<meta name="robots" content="noindex">\n' : ''}<link rel="preload" href="schrift/familjen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
