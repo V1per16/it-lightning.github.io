@@ -2,6 +2,7 @@
   "pakete": [
     {
       "name": "Eine Seite",
+      "kurz": "1 Seite",
       "preis": 990,
       "fuer": "Wenn Sie kurz zeigen möchten, was Sie anbieten und wie man Sie erreicht.",
       "text": "Angebot, Preise, Öffnungszeiten und Kontakt untereinander auf einer Seite.",
@@ -9,6 +10,7 @@
     },
     {
       "name": "Bis 5 Seiten",
+      "kurz": "Bis 5",
       "preis": 1490,
       "fuer": "Wenn Sie Ihr Angebot und Ihren Betrieb näher vorstellen möchten.",
       "text": "Zum Beispiel Start, Angebot, Preise, Über uns und Kontakt.",
@@ -17,6 +19,7 @@
     },
     {
       "name": "Bis 10 Seiten",
+      "kurz": "Bis 10",
       "preis": 2490,
       "fuer": "Wenn jede Leistung oder jeder Bereich eine eigene Seite braucht.",
       "text": "Zum Beispiel Start, Über uns und Kontakt, dazu eine Seite für jede Leistung.",

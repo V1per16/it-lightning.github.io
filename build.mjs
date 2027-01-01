@@ -195,7 +195,8 @@ ${aufruf}`);
 
 huelle('preise.html', `Preise | ${d.name}`, `Was eine Website bei ${d.name} kostet, einmal und später.`, `
 <section class="titelblock"><h1>Was es kostet</h1><p>Das zahlen Sie einmal: die Hälfte bei Vertragsabschluss, die Hälfte, bevor die Website online geht. Domain und Hosting kommen dazu und stehen in der Offerte.</p></section>
-<section class="preise"><ul class="karten">${P.pakete.map((x, i) => `<li${x.empfohlen ? ' class="empfohlen"' : ''}>${x.empfohlen ? '<p class="rat">Meine Empfehlung</p>' : ''}<h2>${esc(x.name)}</h2><strong>${chf(x.preis)}</strong><p>${esc(x.fuer)}</p><p class="drin">${esc(x.text)}</p><p class="zeit">Fertig in ${esc(x.lieferzeit)}</p><a class="knopf${x.empfohlen ? '' : ' hell'}" href="kontakt.html?paket=${i + 1}#nachricht">${esc(x.name)} anfragen</a></li>`).join('')}</ul>
+<section class="preise"><fieldset class="umschalter"><legend>Paket wählen</legend>${P.pakete.map((x, i) => `<input type="radio" name="paket" id="paket-${i + 1}"${x.empfohlen ? ' checked' : ''}><label for="paket-${i + 1}">${esc(x.kurz)}</label>`).join('')}</fieldset>
+<ul class="karten">${P.pakete.map((x, i) => `<li${x.empfohlen ? ' class="empfohlen"' : ''}>${x.empfohlen ? '<p class="rat">Meine Empfehlung</p>' : ''}<h2>${esc(x.name)}</h2><strong>${chf(x.preis)}</strong><p>${esc(x.fuer)}</p><p class="drin">${esc(x.text)}</p><p class="zeit">Fertig in ${esc(x.lieferzeit)}</p><a class="knopf${x.empfohlen ? '' : ' hell'}" href="kontakt.html?paket=${i + 1}#nachricht">${esc(x.name)} anfragen</a></li>`).join('')}</ul>
 <p class="ab">Die Zeit läuft, sobald Ihre Anzahlung und alle Texte und Fotos bei mir sind.</p>
 <div class="dabei"><h2>In jedem Paket dabei</h2><ul>${P.inbegriffen.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <h2 class="spaeter">Später, nur wenn Sie es brauchen</h2>

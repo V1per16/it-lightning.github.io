@@ -1,7 +1,7 @@
 # Website von IT-Lightning
 
 - Name, Telefon, E-Mail und Adresse: `inhalt/daten.json`
-- Preise: `inhalt/preise.json`. `"empfohlen": true` hebt ein Paket hervor. `inbegriffen` muss zu den AGB passen.
+- Preise: `inhalt/preise.json`. `"empfohlen": true` hebt ein Paket hervor. `kurz` steht im Umschalter auf dem Handy. `inbegriffen` muss zu den AGB passen.
 - AGB: `inhalt/agb.md`. `#` ist der Haupttitel, `##` ein Abschnitt, `- ` ein Listenpunkt, eine Leerzeile trennt Absätze.
 - Projekte: `inhalt/projekte.json`. Kopiere einen Block und lege zwei Bilder in `public/bilder/` ab: `NAME-gross.jpg` (1280 x 808) und `NAME-handy.jpg` (692 x 1497). Setze dann `"bild": "NAME"`. Das Handybild ist freiwillig.
 - Startseite: gross oben steht das erste Projekt aus `inhalt/projekte.json`, weiter unten das zweite und dritte. Die Kurzfassung des Ablaufs (`KURZ`) und die acht Schritte (`S`) stehen in `build.mjs`.
