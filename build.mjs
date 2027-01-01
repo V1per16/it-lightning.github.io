@@ -163,7 +163,7 @@ huelle('index.html', `${d.name}: Websites für Betriebe in ${d.ort}`, `Websites 
 <div class="gratis">${linie}<p><span class="hand">bis hierher gratis</span> Erst wenn Sie die Offerte annehmen, kostet es etwas.</p></div>
 <ol class="schritte" start="5">${S.slice(4).map((s, i) => schritt(s, i + 4)).join('\n')}</ol></section>
 
-<section class="arbeit"><h2>So sieht das fertig aus</h2>
+<section class="arbeit"><h2>So könnte es aussehen</h2>
 ${schau(projekte[0], 'projekte.html', ' loading="lazy"')}
 <div class="angaben"><div><h3>${esc(projekte[0].titel)}</h3><p>${esc(projekte[0].art)}</p></div><a class="knopf" href="projekte.html">Alle Projekte ansehen</a></div></section>
 
