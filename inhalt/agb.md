@@ -1,6 +1,6 @@
 # Allgemeine Geschäftsbedingungen (AGB)
 
-Fassung vom 28. Dezember 2026
+Fassung vom 1. Januar 2027
 
 ## 1. Für wen diese AGB gelten
 
@@ -26,7 +26,7 @@ Für eine neue Website schliessen wir zusätzlich einen Vertrag ab. Widerspreche
 
 ## 4. Was ich von Ihnen brauche
 
-- Sie schicken mir Texte, Fotos und Logo bis zum vereinbarten Datum. Die Website ist 3 bis 4 Wochen, nachdem ich Ihre Anzahlung und alle Inhalte habe, bereit zum Aufschalten. Bei einer Website mit 6 bis 10 Seiten sind es 6 bis 8 Wochen. Fehlt noch etwas, beginnt diese Zeit erst, wenn alles da ist.
+- Sie schicken mir Texte oder Stichworte, Fotos und Logo bis zum vereinbarten Datum. Die Website ist 3 bis 4 Wochen, nachdem ich Ihre Anzahlung und alle Inhalte habe, bereit zum Aufschalten. Bei einer Website mit 6 bis 10 Seiten sind es 6 bis 8 Wochen. Fehlt noch etwas, beginnt diese Zeit erst, wenn alles da ist.
 - Sie dürfen alles verwenden, was Sie mir schicken. Personen auf den Fotos sind einverstanden. Verlangt jemand deswegen Geld von mir, übernehmen Sie die Kosten.
 
 ## 5. Besprechungen, Korrekturen und Freigabe
