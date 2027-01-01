@@ -2,21 +2,56 @@
   "pakete": [
     {
       "name": "Eine Seite",
-      "text": "Angebot, Preise, Öffnungszeiten und Kontakt untereinander auf einer Seite.",
-      "preis": 990
+      "kurz": "1 Seite",
+      "preis": 990,
+      "fuer": "Ihre Kundschaft sieht sofort, was Sie anbieten und wie man Sie erreicht.",
+      "lieferzeit": "3 bis 4 Wochen",
+      "beispiel": [
+        "Angebot und Preise",
+        "Öffnungszeiten",
+        "Kontakt und Anfahrt"
+      ],
+      "basis": "Zum Beispiel mit:"
     },
     {
       "name": "Bis 5 Seiten",
-      "text": "Zum Beispiel Start, Angebot, Preise, Über uns und Kontakt.",
-      "preis": 1490
+      "kurz": "Bis 5",
+      "preis": 1490,
+      "fuer": "Ihre Kundschaft lernt Ihr Angebot und Ihren Betrieb genauer kennen.",
+      "lieferzeit": "3 bis 4 Wochen",
+      "vorausgewaehlt": true,
+      "beispiel": [
+        "Eine eigene Seite pro Thema",
+        "Über uns, mit Ihrem Team",
+        "Mehr Platz für Fotos"
+      ],
+      "basis": "Alles von «Eine Seite», und dazu:"
     },
     {
       "name": "Bis 10 Seiten",
-      "text": "Wenn jede Leistung oder jeder Bereich eine eigene Seite braucht. Dauert eher 6 bis 8 statt 3 bis 4 Wochen.",
-      "preis": 2490
+      "kurz": "Bis 10",
+      "preis": 2490,
+      "fuer": "Sie erklären Ihre Leistungen einzeln und ausführlich.",
+      "lieferzeit": "6 bis 8 Wochen",
+      "beispiel": [
+        "Eigene Seiten für Ihre Leistungen",
+        "Jede mit eigenem Link",
+        "Referenzen und häufige Fragen"
+      ],
+      "basis": "Alles von «Bis 5 Seiten», und dazu:"
     }
   ],
   "stundenansatz": 90,
   "selbst": 390,
-  "betreuung": 39
+  "betreuung": 39,
+  "inbegriffen": [
+    "Für Ihren Betrieb gestaltet, für Handy und Computer",
+    "Texte, die ich aus Ihren Stichworten schreibe",
+    "Zwei Korrekturrunden",
+    "Zwei Besprechungen, je bis zu einer Stunde",
+    "Impressum und Datenschutzerklärung eingebaut",
+    "Aufgeschaltet unter Ihrer Internetadresse",
+    "Alle Dateien und Zugänge für Sie",
+    "Zwei Jahre lang behebe ich meine Fehler kostenlos"
+  ]
 }
