@@ -2,7 +2,7 @@
 // AGB: inhalt/agb.md (ohne diese Datei gibt es weder Seite noch Link)
 // Kontaktdaten: inhalt/daten.json   Preise: inhalt/preise.json   Projekte: inhalt/projekte.json   Ergebnis: public/
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { held, schritte, linie } from './zeichnungen.mjs';
+import { schritte, linie } from './zeichnungen.mjs';
 import { zeichen, schriftzug } from './zeichen.mjs';
 const lies = f => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
@@ -47,7 +47,7 @@ const FRAGEN = [
 // Für die Linkvorschau in WhatsApp, LinkedIn usw. braucht es die volle Adresse. Vorlage des Bildes: vorschaubild.html
 const SEITE = 'https://it-lightning.ch';
 const huelle = (datei, titel, beschrieb, inhalt, verborgen = !d.oeffentlich) => {
-  const nav = [['index.html', 'Home', 'index.html'], ['index.html#ablauf', 'Ablauf', ''], ['preise.html', 'Preise', 'preise.html'], ['projekte.html', 'Projekte', 'projekte.html'], ['kontakt.html', 'Kontakt', 'kontakt.html']];
+  const nav = [['index.html', 'Home', 'index.html'], ['ablauf.html', 'Ablauf', 'ablauf.html'], ['preise.html', 'Preise', 'preise.html'], ['projekte.html', 'Projekte', 'projekte.html'], ['kontakt.html', 'Kontakt', 'kontakt.html']];
   writeFileSync(new URL('public/' + datei, import.meta.url), `<!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -66,13 +66,13 @@ const huelle = (datei, titel, beschrieb, inhalt, verborgen = !d.oeffentlich) => 
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${d.name}: Wer Sie sucht, soll Sie auch finden.">
 <meta name="twitter:card" content="summary_large_image">
-${verborgen ? '<meta name="robots" content="noindex">\n' : ''}<link rel="preload" href="schrift/familjen.woff2" as="font" type="font/woff2" crossorigin>
+${verborgen ? '<meta name="robots" content="noindex">\n' : ''}<link rel="preload" href="schrift/schibsted.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
-<div class="kopfraum"><header class="kopf"><a class="marke" href="index.html" aria-label="${d.name}">${zeichen()}${schriftzug}</a>
+<div class="kopfraum"><header class="kopf"><a class="marke" href="index.html" aria-label="${d.name}">${zeichen('#6590da')}${schriftzug}</a>
 <nav aria-label="Hauptnavigation">${nav.map(([h, t, f]) => `<a href="${h}"${f === datei ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></header></div>
 <main id="inhalt">
 ${inhalt}
@@ -81,15 +81,10 @@ ${inhalt}
 <script>
 // Wie auf der alten Website: Beim Scrollen wird die Leiste oben zu einer schwebenden Pille.
 const kopf = document.querySelector('.kopf');
-const [startLink, ablaufLink] = kopf.querySelectorAll('nav a');
-const ablauf = document.querySelector('#ablauf');
 const schritte = [...document.querySelectorAll('.schritte > li')], sprungLinks = document.querySelectorAll('.sprungliste a');
 const pruefen = () => {
   kopf.classList.toggle('schwebt', scrollY > 40);
-  if (!ablauf) return;
-  const beimAblauf = ablauf.getBoundingClientRect().top < 200;
-  (beimAblauf ? ablaufLink : startLink).setAttribute('aria-current', 'true');
-  (beimAblauf ? startLink : ablaufLink).removeAttribute('aria-current');
+  if (!schritte.length) return;
   // Markiert in der Seitenleiste den Schritt, der gerade oben im Fenster steht.
   const grenze = Math.min(innerHeight * .4, 300);
   const jetzt = Math.max(0, schritte.filter(li => li.getBoundingClientRect().top < grenze).length - 1);
@@ -106,7 +101,7 @@ for (const art of ['pageswap', 'pagereveal']) addEventListener(art, () => {
 });
 addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('bereit'), 100));
 // Auf der Startseite führen Logo und «Home» ganz nach oben, ohne neu zu laden.
-if (ablauf) for (const a of [kopf.querySelector('.marke'), startLink]) a.addEventListener('click', e => {
+if (document.querySelector('.held')) for (const a of kopf.querySelectorAll('.marke, nav a:first-child')) a.addEventListener('click', e => {
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
   scrollTo({ top: 0 });
@@ -145,42 +140,65 @@ for (const art of ['pointerdown', 'keydown']) addEventListener(art, anhalten);
 };
 const aufruf = `<section class="aufruf"><h2>Soll ich Ihnen einen Entwurf machen?</h2><p>Rufen Sie an oder schreiben Sie mir. Der Entwurf ist gratis und verpflichtet Sie zu nichts.</p><p class="knoepfe"><a class="knopf" href="tel:${tel}">${d.telefon} anrufen</a><a class="knopf hell" href="${entwurfMail}">E-Mail schreiben</a></p></section>`;
 
-// Desktop- und Handybild eines Projekts, für die Projektseite und die Startseite (dort das erste Projekt).
+// Desktop- und Handybild eines Projekts, für die Projektseite und die Startseite.
 const schau = (p, link, extra = '') => `<a class="schau${gibt(p.bild + '-handy') ? '' : ' allein'}" href="${esc(link)}" tabindex="-1" aria-hidden="true"><img class="gross" src="bilder/${p.bild}-gross.jpg" width="1280" height="808" alt=""${extra}>${gibt(p.bild + '-handy') ? `<img class="handy" src="bilder/${p.bild}-handy.jpg" width="692" height="1497" alt=""${extra}>` : ''}</a>`;
 const bilder = schritte(d);
-const schritt = (s, i) => `<li id="schritt-${i + 1}"><div class="text"><span class="nr" aria-hidden="true">${i + 1}</span><h3>${s[1]}</h3><p>${s[2]}</p></div><div class="bild">${bilder[i]}</div></li>`;
+const schritt = (s, i) => `<li id="schritt-${i + 1}"><div class="text"><span class="nr" aria-hidden="true">${i + 1}</span><h2>${s[1]}</h2><p>${s[2]}</p></div><div class="bild">${bilder[i]}</div></li>`;
 
-huelle('index.html', `${d.name}: Websites für Betriebe in ${d.ort}`, `Websites für kleine Betriebe in ${d.ort} und Umgebung. So läuft es ab, Schritt für Schritt.`, `
-<section class="held"><div><h1>Wer Sie sucht, soll Sie auch finden.</h1>
-<p>Ich bin ${d.person} und baue Websites für kleine Betriebe in ${d.ort} und Umgebung.</p>
-<p class="knoepfe"><a class="knopf" href="#ablauf">So läuft es ab</a><a class="knopf hell" href="tel:${tel}">${d.telefon}</a></p></div>
-<figure>${held}<figcaption>Beispiel für einen Entwurf. Die Velowerkstatt ist erfunden.</figcaption></figure></section>
+// Kurzfassung für die Startseite. Ohne Nummern, damit am Telefon nur die acht Schritte auf ablauf.html eine Nummer haben.
+const KURZ = [
+  ['Wir telefonieren', 'Ich frage, was Ihr Betrieb macht und was Ihre Kundschaft online finden soll.'],
+  ['Sie bekommen einen Entwurf', 'Ich gestalte eine erste Seite für Ihren Betrieb. Gefällt sie Ihnen nicht, lösche ich sie.'],
+  ['Sie erhalten eine Offerte', 'Fixpreis, Umfang und Termin stehen schriftlich darin. Dann entscheiden Sie.'],
+  ['Ich baue Ihre Website', 'Sie schicken mir Stichworte und Fotos und korrigieren. Online geht sie erst, wenn Sie zugestimmt haben.'],
+];
+const H = projekte[0];
+huelle('index.html', `${d.name}: Websites für Betriebe in ${d.ort}`, `Websites für kleine Betriebe in ${d.ort} und Umgebung. Zum Fixpreis, mit Gratis-Entwurf.`, `
+<script>
+// Alte Links auf einen einzelnen Schritt führen auf die Ablauf-Seite.
+if (/^#schritt-[1-8]$/.test(location.hash)) location.replace('ablauf.html' + location.hash);
+</script>
+<section class="held"><div class="heldtext"><h1>Wer Sie sucht, soll Sie auch finden.</h1>
+<div><p>Ich bin ${d.person} und baue Websites für kleine Betriebe in ${d.ort} und Umgebung.</p>
+<p class="knoepfe"><a class="knopf" href="ablauf.html">So läuft es ab</a><a class="knopf hell" href="tel:${tel}">${d.telefon}</a></p></div></div>
+<figure><div class="schaufenster"><div class="fenster"><p>${esc(H.linktext)}</p><img src="bilder/${H.bild}-gross.jpg" width="1280" height="808" alt="Startseite der Website ${esc(H.titel)} auf dem Computer" fetchpriority="high"></div><img class="handy" src="bilder/${H.bild}-handy.jpg" width="692" height="1497" alt="Dieselbe Website auf dem Handy"></div>
+<figcaption><span><strong>${esc(H.titel)}</strong><br>${esc(H.art)}</span><a href="${esc(H.link)}">Website öffnen</a></figcaption></figure></section>
 
-<section class="ablauf" id="ablauf"><h2>Von unserem Telefonat bis zur fertigen Website</h2>
-<p class="lead">Telefonieren wir gerade? Dann tippen Sie links auf die Nummer, die ich Ihnen nenne.</p>
+<section class="kurz" id="ablauf"><h2>So kommen Sie zu Ihrer Website</h2>
+<div class="weg"><p class="frist"><span class="hand">bis hierher gratis</span>${linie}</p>
+<ol>${KURZ.map(([t, x]) => `<li><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol></div>
+<p class="knoepfe"><a class="knopf hell" href="ablauf.html">Alle acht Schritte ansehen</a></p></section>
+
+<section class="arbeit"><h2>Weitere Websites von mir</h2>
+<div class="paar">${projekte.slice(1, 3).map(p => `<div>${schau(p, 'projekte.html#' + p.bild, ' loading="lazy"')}<h3>${esc(p.titel)}</h3><p>${esc(p.art)}. ${esc(p.text)}</p></div>`).join('')}</div>
+<p class="knoepfe"><a class="knopf hell" href="projekte.html">Alle Projekte ansehen</a></p></section>
+
+<section class="frei"><h2>Ihre Website gehört Ihnen</h2>
+<dl><div><dt>Alles auf Ihren Namen</dt><dd>Domain und Hosting laufen auf Sie, nicht auf mich.</dd></div>
+<div><dt>Sie bekommen alles</dt><dd>Nach der Zahlung übergebe ich Ihnen alle Dateien und Zugänge.</dd></div>
+<div><dt>Keine Mindestlaufzeit</dt><dd>Die Betreuung ist freiwillig und jeden Monat kündbar.</dd></div>
+<div><dt>Es geht auch ohne mich</dt><dd>Falls ich aufhöre oder lange krank bin, haben Sie alles, um mit jemand anderem weiterzumachen.</dd></div></dl></section>
+
+<section class="weiter"><div><h2>Was kostet das?</h2><p class="lead">Ein Fixpreis, den Sie schriftlich haben, bevor Sie sich entscheiden.</p><p class="knoepfe"><a class="knopf hell" href="preise.html">Preise im Detail</a></p></div>
+<dl>${P.pakete.map(x => `<div><dt>${esc(x.name)}</dt><dd>${chf(x.preis)}</dd></div>`).join('')}</dl></section>
+${aufruf}`);
+
+huelle('ablauf.html', `Ablauf | ${d.name}`, `Vom ersten Telefonat bis zur fertigen Website: so läuft es bei ${d.name} ab, in acht Schritten.`, `
+<section class="titelblock"><h1>Von unserem Telefonat bis zur fertigen Website</h1>
+<p>Telefonieren wir gerade? Dann tippen Sie links auf die Nummer, die ich Ihnen nenne.</p></section>
+<section class="ablauf" id="ablauf">
 <nav class="sprungliste" aria-label="Schritte">${S.map((s, i) => `<a href="#schritt-${i + 1}"><b>${i + 1}</b><span>${s[0]}</span></a>`).join('')}</nav>
 <ol class="schritte">${S.slice(0, 4).map(schritt).join('\n')}</ol>
 <div class="gratis">${linie}<p><span class="hand">bis hierher gratis</span> Erst wenn wir den Vertrag unterschreiben, kostet es etwas.</p></div>
-<ol class="schritte" start="5">${S.slice(4).map((s, i) => schritt(s, i + 4)).join('\n')}</ol></section>
-
-<section class="arbeit"><h2>So könnte es aussehen</h2>
-${schau(projekte[0], 'projekte.html', ' loading="lazy"')}
-<div class="angaben"><div><h3>${esc(projekte[0].titel)}</h3><p>${esc(projekte[0].art)}</p></div><a class="knopf" href="projekte.html">Alle Projekte ansehen</a></div></section>
-
-<section class="frei"><h2>Ihre Website gehört Ihnen</h2>
-<div class="vier"><div><h3>Alles auf Ihren Namen</h3><p>Domain und Hosting laufen auf Sie, nicht auf mich.</p></div>
-<div><h3>Sie bekommen alles</h3><p>Nach der Zahlung übergebe ich Ihnen alle Dateien und Zugänge.</p></div>
-<div><h3>Keine Mindestlaufzeit</h3><p>Die Betreuung ist freiwillig und jeden Monat kündbar.</p></div>
-<div><h3>Es geht auch ohne mich</h3><p>Falls ich aufhöre oder lange krank bin, haben Sie alles, um mit jemand anderem weiterzumachen.</p></div></div></section>
-
-<section class="weiter"><h2>Was kostet das?</h2><p class="lead">Eine Website gibt es ab ${chf(Math.min(...P.pakete.map(x => x.preis)))}, zum Fixpreis.</p><p class="knoepfe"><a class="knopf" href="preise.html">Preise ansehen</a></p></section>
+<ol class="schritte" start="5">${S.slice(4).map((s, i) => schritt(s, i + 4)).join('\n')}</ol>
+<p class="erfunden">Die Velowerkstatt in den Bildern ist erfunden.</p></section>
 ${aufruf}`);
 
 huelle('preise.html', `Preise | ${d.name}`, `Was eine Website bei ${d.name} kostet, einmal und später.`, `
 <section class="titelblock"><h1>Was es kostet</h1><p>Das zahlen Sie einmal: die Hälfte bei Vertragsabschluss, die Hälfte, bevor die Website online geht. Domain und Hosting kommen dazu und stehen in der Offerte.</p></section>
-<section class="preise"><ul class="liste">${P.pakete.map(x => `<li><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p><strong>${chf(x.preis)}</strong></li>`).join('')}</ul>
-<h3 class="spaeter">Später, nur wenn Sie es brauchen</h3>
-<ul class="liste klein"><li><h4>Änderungen nach Aufwand</h4><p>Den Preis nenne ich Ihnen, bevor ich anfange.</p><strong>${chf(P.stundenansatz)} pro Stunde</strong></li><li><h4>Betreuung</h4><p>Bis 30 Minuten kleine Änderungen im Monat, zum Beispiel Preise, Fotos und Öffnungszeiten. Jeden Monat kündbar.</p><strong>${chf(P.betreuung)} pro Monat</strong></li></ul></section>
+<section class="preise"><ul class="liste">${P.pakete.map(x => `<li><h2>${esc(x.name)}</h2><p>${esc(x.text)}</p><strong>${chf(x.preis)}</strong></li>`).join('')}</ul>
+<h2 class="spaeter">Später, nur wenn Sie es brauchen</h2>
+<ul class="liste klein"><li><h3>Änderungen nach Aufwand</h3><p>Den Preis nenne ich Ihnen, bevor ich anfange.</p><strong>${chf(P.stundenansatz)} pro Stunde</strong></li><li><h3>Betreuung</h3><p>Bis 30 Minuten kleine Änderungen im Monat, zum Beispiel Preise, Fotos und Öffnungszeiten. Jeden Monat kündbar.</p><strong>${chf(P.betreuung)} pro Monat</strong></li></ul></section>
 
 <section class="nachher"><h2>Und wenn sich später etwas ändert?</h2><p class="lead">Neue Preise, andere Öffnungszeiten, ein neues Foto: Sie wählen vor der Offerte, wer das macht.</p>
 <div class="drei"><div><h3>Ich mache es für Sie</h3><p>Sie schicken mir eine Nachricht, ich ändere es. Sie zahlen nach Aufwand oder wählen die Betreuung.</p></div>
