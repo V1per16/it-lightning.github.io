@@ -10,32 +10,35 @@
         "Angebot und Preise",
         "Öffnungszeiten",
         "Kontakt und Anfahrt"
-      ]
+      ],
+      "basis": "Zum Beispiel mit:"
     },
     {
       "name": "Bis 5 Seiten",
       "kurz": "Bis 5",
       "preis": 1490,
-      "fuer": "Sie zeigen Ihr Angebot ausführlich und stellen Ihren Betrieb vor.",
+      "fuer": "Ihre Kundschaft lernt Ihr Angebot und Ihren Betrieb genauer kennen.",
       "lieferzeit": "3 bis 4 Wochen",
       "vorausgewaehlt": true,
       "beispiel": [
-        "Start und Über uns",
-        "Angebot und Preise",
-        "Kontakt und Anfahrt"
-      ]
+        "Eine eigene Seite pro Thema",
+        "Über uns, mit Ihrem Team",
+        "Mehr Platz für Fotos"
+      ],
+      "basis": "Alles von «Eine Seite», und dazu:"
     },
     {
       "name": "Bis 10 Seiten",
       "kurz": "Bis 10",
       "preis": 2490,
-      "fuer": "Jede Leistung bekommt ihre eigene Seite und wird genau erklärt.",
+      "fuer": "Sie erklären Ihre Leistungen einzeln und ausführlich.",
       "lieferzeit": "6 bis 8 Wochen",
       "beispiel": [
-        "Start und Über uns",
-        "Eine Seite pro Leistung",
-        "Kontakt und Anfahrt"
-      ]
+        "Eigene Seiten für Ihre Leistungen",
+        "Jede mit eigenem Link",
+        "Referenzen und häufige Fragen"
+      ],
+      "basis": "Alles von «Bis 5 Seiten», und dazu:"
     }
   ],
   "stundenansatz": 90,

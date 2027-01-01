@@ -107,7 +107,7 @@ dt{font-weight:600}.frei dd{color:var(--leise)}
 .karten>li{position:relative;display:grid;grid-row:span 6;grid-template-rows:subgrid;align-items:start;padding:30px 28px 28px;border:1px solid var(--linie);border-radius:18px;background:#fff}
 .karten h2{font-size:clamp(26px,2.5vw,32px)}
 .fuer{margin-top:12px;font-size:19px;line-height:1.5}
-.drin{margin-top:20px}.drin>p{color:var(--leise);font-size:16px}.drin ul{margin-top:4px}
+.drin{margin-top:20px}.drin>p{font-size:17px;font-weight:600}.drin ul{margin-top:4px}
 .haken{list-style:none;margin:0;padding:0}
 .haken li{position:relative;padding:5px 0 5px 30px}
 .haken li::before{content:"";position:absolute;left:3px;top:calc(5px + .42em);width:13px;height:7px;border:solid var(--blau);border-width:0 0 2px 2px;transform:rotate(-45deg)}
