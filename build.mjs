@@ -22,8 +22,6 @@ const md = t => t.trim().split(/\n\s*\n/).flatMap(b => b.split(/\n(?=#)|(?<=^#.*
 }).join('\n');
 const chf = n => 'CHF&#160;' + String(n).replace(/\B(?=(\d{3})+$)/g, '’');
 const tel = '+41' + d.telefon.replace(/\D/g, '').replace(/^0/, '');
-const mail = (betreff, text = '') => `mailto:${d.email}?subject=${encodeURIComponent(betreff)}${text ? '&amp;body=' + encodeURIComponent(text) : ''}`;
-const entwurfMail = mail('Kostenloser Entwurf für meinen Betrieb', 'Guten Tag\n\nIch hätte gerne einen kostenlosen Entwurf.\n\nBetrieb:\nOrt:\nBisherige Website, falls vorhanden:\nDas ist mir wichtig:\nTelefon:\n');
 
 const S = [
   ['Telefonat', 'Wir telefonieren', 'Ich frage, was Ihr Betrieb macht und was Ihre Kundschaft online finden soll. Das dauert ein paar Minuten.'],
@@ -138,7 +136,7 @@ for (const art of ['pointerdown', 'keydown']) addEventListener(art, anhalten);
 </html>
 `);
 };
-const aufruf = `<section class="aufruf"><h2>Soll ich Ihnen einen Entwurf machen?</h2><p>Rufen Sie an oder schreiben Sie mir. Der Entwurf ist kostenlos und verpflichtet Sie zu nichts.</p><p class="knoepfe"><a class="knopf" href="tel:${tel}">${d.telefon} anrufen</a><a class="knopf hell" href="${entwurfMail}">E-Mail schreiben</a></p></section>`;
+const aufruf = `<section class="aufruf"><h2>Soll ich Ihnen einen Entwurf machen?</h2><p>Schreiben Sie mir oder rufen Sie an. Der Entwurf ist kostenlos und verpflichtet Sie zu nichts.</p><p class="knoepfe"><a class="knopf" href="kontakt.html#nachricht">Kostenlosen Entwurf anfragen</a><a class="knopf hell" href="tel:${tel}">${d.telefon} anrufen</a></p></section>`;
 
 // Desktop- und Handybild eines Projekts, für die Projektseite und die Startseite.
 const schau = (p, link, extra = '') => `<a class="schau${gibt(p.bild + '-handy') ? '' : ' allein'}" href="${esc(link)}" tabindex="-1" aria-hidden="true"><img class="gross" src="bilder/${p.bild}-gross.jpg" width="1280" height="808" alt=""${extra}>${gibt(p.bild + '-handy') ? `<img class="handy" src="bilder/${p.bild}-handy.jpg" width="692" height="1497" alt=""${extra}>` : ''}</a>`;
@@ -160,7 +158,8 @@ if (/^#schritt-[1-8]$/.test(location.hash)) location.replace('ablauf.html' + loc
 </script>
 <section class="held"><div><h1>Wer Sie sucht, soll Sie auch finden.</h1>
 <p>Ich bin ${d.person} und baue Websites für kleine Betriebe in ${d.ort} und Umgebung.</p>
-<p class="knoepfe"><a class="knopf" href="ablauf.html">So läuft es ab</a><a class="knopf hell" href="tel:${tel}">${d.telefon}</a></p></div>
+<p class="knoepfe"><a class="knopf" href="ablauf.html">So läuft es ab</a><a class="knopf hell" href="kontakt.html">Kontakt aufnehmen</a></p>
+<p class="direkt">Oder rufen Sie an: <a href="tel:${tel}">${d.telefon}</a></p></div>
 <figure><div class="schaufenster"><div class="fenster"><p>${esc(H.linktext)}</p><img src="bilder/${H.bild}-gross.jpg" width="1280" height="808" alt="Startseite der Website ${esc(H.titel)} auf dem Computer" fetchpriority="high"></div><img class="handy" src="bilder/${H.bild}-handy.jpg" width="692" height="1497" alt="Dieselbe Website auf dem Handy"></div>
 <figcaption><span><strong>${esc(H.titel)}</strong><br>${esc(H.art)}</span><a href="${esc(H.link)}">Website öffnen</a></figcaption></figure></section>
 

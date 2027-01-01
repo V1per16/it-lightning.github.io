@@ -45,6 +45,7 @@ section{padding:var(--luft) var(--rand)}
 /* Startseite: Der Satz führt, die fertige Website daneben ist nur der Beleg. */
 .held{background:var(--papier);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px clamp(36px,6vw,88px);align-items:center;padding-block:clamp(44px,6vw,92px) clamp(60px,7.5vw,112px)}
 .held h1+p{margin-top:26px;font-size:20px;line-height:1.5;max-width:27em}
+.direkt{margin-top:20px;font-size:16px;color:var(--leise)}.direkt a{display:inline-block;padding:6px 0;color:var(--tinte)}
 .schaufenster{position:relative;padding-right:8%}
 .fenster{overflow:hidden;border:1px solid var(--linie);border-radius:10px;background:#fff;box-shadow:0 20px 40px -28px rgb(20 38 60/.5)}
 .fenster p{padding:6px 14px;font-size:13px;line-height:1.5;color:var(--leise);border-bottom:1px solid var(--linie)}
