@@ -188,7 +188,7 @@ body{font-size:17px}.kopf nav,.schwebt nav{gap:clamp(10px,3.6vw,26px)}.kopf.schw
 .held,.frei,.weiter,.fragen,.drei,.fuss{grid-template-columns:minmax(0,1fr)}
 .liste li{grid-template-columns:minmax(0,1fr)}.liste strong{text-align:left;margin-top:8px}
 .held h1{font-size:clamp(40px,11vw,64px)}
-.held figure{max-width:min(400px,86%)}
+.held figure{max-width:min(400px,86%)}.held .knopf{padding-inline:17px}
 /* Kurzer Ablauf untereinander, das «kostenlos» steht nach dem dritten Schritt. */
 .weg{display:grid}.weg ol{display:contents}.weg li{padding:20px 0}.weg li+li{border-top:1px solid var(--linie)}
 .weg li:nth-child(-n+3){order:1}.weg .frist{order:2;width:100%}.weg li:nth-child(4){order:3;border:0}.frist .linie{margin-bottom:4px}
