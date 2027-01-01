@@ -149,7 +149,7 @@ const schritt = (s, i) => `<li id="schritt-${i + 1}"><div class="text"><span cla
 const KURZ = [
   ['Wir telefonieren', 'Ich frage, was Ihr Betrieb macht und was Ihre Kundschaft online finden soll.'],
   ['Sie bekommen einen Entwurf', 'Ich gestalte eine erste Seite für Ihren Betrieb. Gefällt sie Ihnen nicht, lösche ich sie.'],
-  ['Sie erhalten eine Offerte', 'Fixpreis, Umfang und Termin stehen schriftlich darin. Dann entscheiden Sie.'],
+  ['Sie erhalten eine Offerte', 'Fixpreis, Umfang und Termin stehen schriftlich darin. Sie entscheiden in Ruhe.'],
   ['Ich baue Ihre Website', 'Sie schicken mir Stichworte und Fotos und korrigieren. Online geht sie erst, wenn Sie zugestimmt haben.'],
 ];
 const H = projekte[0];
@@ -164,7 +164,7 @@ if (/^#schritt-[1-8]$/.test(location.hash)) location.replace('ablauf.html' + loc
 <figure><div class="schaufenster"><div class="fenster"><p>${esc(H.linktext)}</p><img src="bilder/${H.bild}-gross.jpg" width="1280" height="808" alt="Startseite der Website ${esc(H.titel)} auf dem Computer" fetchpriority="high"></div><img class="handy" src="bilder/${H.bild}-handy.jpg" width="692" height="1497" alt="Dieselbe Website auf dem Handy"></div>
 <figcaption><span><strong>${esc(H.titel)}</strong><br>${esc(H.art)}</span><a href="${esc(H.link)}">Website öffnen</a></figcaption></figure></section>
 
-<section class="kurz" id="ablauf"><h2>So kommen Sie zu Ihrer Website</h2>
+<section class="kurz" id="ablauf"><h2>Erst sehen, dann entscheiden.</h2><p class="lead">In vier Schritten zu Ihrer neuen Website.</p>
 <div class="weg"><p class="frist"><span class="hand">bis hierher kostenlos</span>${linie}</p>
 <ol>${KURZ.map(([t, x]) => `<li><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol></div>
 <p class="knoepfe"><a class="knopf hell" href="ablauf.html">Alle acht Schritte ansehen</a></p></section>
