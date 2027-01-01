@@ -42,6 +42,10 @@
 <p class="hinweis" role="alert" hidden>Bitte setzen Sie zuerst das Häkchen beim Captcha. Sehen Sie keines, rufen Sie mich an oder schreiben Sie mir eine E-Mail.</p>
 <p class="senden"><button class="knopf">Nachricht senden</button><span>Was mit Ihren Angaben geschieht, steht unter <a href="impressum.html#datenschutz">Datenschutz</a>.</span></p></form></section>
 <script>
+// Kommt jemand über einen Knopf auf der Preisseite, steht das Paket schon in der Nachricht.
+const paket = ["Eine Seite","Bis 5 Seiten","Bis 10 Seiten"][new URLSearchParams(location.search).get('paket') - 1];
+const nachricht = document.querySelector('#f-nachricht');
+if (paket && !nachricht.value) nachricht.value = 'Guten Tag\n\nIch interessiere mich für das Paket «' + paket + '».\n\nBetrieb und Ort: ';
 document.querySelector('.nachricht form').addEventListener('submit', e => {
   // Ohne gelöstes Captcha lehnt Netlify die Nachricht ab, und der Text wäre weg.
   const fehlt = !!document.querySelector('.g-recaptcha') && !e.target.elements['g-recaptcha-response']?.value;

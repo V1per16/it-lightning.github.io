@@ -195,7 +195,9 @@ ${aufruf}`);
 
 huelle('preise.html', `Preise | ${d.name}`, `Was eine Website bei ${d.name} kostet, einmal und später.`, `
 <section class="titelblock"><h1>Was es kostet</h1><p>Das zahlen Sie einmal: die Hälfte bei Vertragsabschluss, die Hälfte, bevor die Website online geht. Domain und Hosting kommen dazu und stehen in der Offerte.</p></section>
-<section class="preise"><ul class="liste">${P.pakete.map(x => `<li><h2>${esc(x.name)}</h2><p>${esc(x.text)}</p><strong>${chf(x.preis)}</strong></li>`).join('')}</ul>
+<section class="preise"><ul class="karten">${P.pakete.map((x, i) => `<li${x.empfohlen ? ' class="empfohlen"' : ''}>${x.empfohlen ? '<p class="rat">Meine Empfehlung</p>' : ''}<h2>${esc(x.name)}</h2><strong>${chf(x.preis)}</strong><p>${esc(x.fuer)}</p><p class="drin">${esc(x.text)}</p><p class="zeit">Fertig in ${esc(x.lieferzeit)}</p><a class="knopf${x.empfohlen ? '' : ' hell'}" href="kontakt.html?paket=${i + 1}#nachricht">${esc(x.name)} anfragen</a></li>`).join('')}</ul>
+<p class="ab">Die Zeit läuft, sobald Ihre Anzahlung und alle Texte und Fotos bei mir sind.</p>
+<div class="dabei"><h2>In jedem Paket dabei</h2><ul>${P.inbegriffen.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <h2 class="spaeter">Später, nur wenn Sie es brauchen</h2>
 <ul class="liste klein"><li><h3>Änderungen nach Aufwand</h3><p>Den Preis nenne ich Ihnen, bevor ich anfange.</p><strong>${chf(P.stundenansatz)} pro Stunde</strong></li><li><h3>Betreuung</h3><p>Bis 30 Minuten kleine Änderungen im Monat, zum Beispiel Preise, Fotos und Öffnungszeiten. Jeden Monat kündbar.</p><strong>${chf(P.betreuung)} pro Monat</strong></li></ul></section>
 
@@ -233,6 +235,10 @@ huelle('kontakt.html', `Kontakt | ${d.name}`, `${d.person} von ${d.name} erreich
 <p class="hinweis" role="alert" hidden>Bitte setzen Sie zuerst das Häkchen beim Captcha. Sehen Sie keines, rufen Sie mich an oder schreiben Sie mir eine E-Mail.</p>
 <p class="senden"><button class="knopf">Nachricht senden</button><span>Was mit Ihren Angaben geschieht, steht unter <a href="impressum.html#datenschutz">Datenschutz</a>.</span></p></form></section>
 <script>
+// Kommt jemand über einen Knopf auf der Preisseite, steht das Paket schon in der Nachricht.
+const paket = ${JSON.stringify(P.pakete.map(x => x.name))}[new URLSearchParams(location.search).get('paket') - 1];
+const nachricht = document.querySelector('#f-nachricht');
+if (paket && !nachricht.value) nachricht.value = 'Guten Tag\\n\\nIch interessiere mich für das Paket «' + paket + '».\\n\\nBetrieb und Ort: ';
 document.querySelector('.nachricht form').addEventListener('submit', e => {
   // Ohne gelöstes Captcha lehnt Netlify die Nachricht ab, und der Text wäre weg.
   const fehlt = !!document.querySelector('.g-recaptcha') && !e.target.elements['g-recaptcha-response']?.value;

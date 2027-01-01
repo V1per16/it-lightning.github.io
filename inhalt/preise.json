@@ -2,21 +2,36 @@
   "pakete": [
     {
       "name": "Eine Seite",
+      "preis": 990,
+      "fuer": "Wenn Sie kurz zeigen möchten, was Sie anbieten und wie man Sie erreicht.",
       "text": "Angebot, Preise, Öffnungszeiten und Kontakt untereinander auf einer Seite.",
-      "preis": 990
+      "lieferzeit": "3 bis 4 Wochen"
     },
     {
       "name": "Bis 5 Seiten",
+      "preis": 1490,
+      "fuer": "Wenn Sie Ihr Angebot und Ihren Betrieb näher vorstellen möchten.",
       "text": "Zum Beispiel Start, Angebot, Preise, Über uns und Kontakt.",
-      "preis": 1490
+      "lieferzeit": "3 bis 4 Wochen",
+      "empfohlen": true
     },
     {
       "name": "Bis 10 Seiten",
-      "text": "Wenn jede Leistung oder jeder Bereich eine eigene Seite braucht. Dauert eher 6 bis 8 statt 3 bis 4 Wochen.",
-      "preis": 2490
+      "preis": 2490,
+      "fuer": "Wenn jede Leistung oder jeder Bereich eine eigene Seite braucht.",
+      "text": "Zum Beispiel Start, Über uns und Kontakt, dazu eine Seite für jede Leistung.",
+      "lieferzeit": "6 bis 8 Wochen"
     }
   ],
   "stundenansatz": 90,
   "selbst": 390,
-  "betreuung": 39
+  "betreuung": 39,
+  "inbegriffen": [
+    "Kostenloser Entwurf und schriftliche Offerte",
+    "Zwei Korrekturrunden",
+    "Bis zu zwei Besprechungen von je höchstens einer Stunde",
+    "Impressum und Datenschutzerklärung eingebaut",
+    "Alle Dateien und Zugänge, sobald die Website bezahlt ist",
+    "Fehler, die ich gemacht habe, behebe ich zwei Jahre lang kostenlos"
+  ]
 }
