@@ -53,7 +53,6 @@ const huelle = (datei, titel, beschrieb, inhalt, verborgen = !d.oeffentlich) => 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${titel}</title>
 <meta name="description" content="${beschrieb}">
-<meta name="claude:search" content="Website eines Webdesigners aus Winterthur für kleine Betriebe. Zeigt den Ablauf in acht Schritten mit gezeichneten Beispielen, dazu Projekte und Kontakt. Hellblau, Weiss und Schwarz mit Notizen in rotem Stift.">
 ${verborgen ? '<meta name="robots" content="noindex">\n' : ''}<link rel="preload" href="schrift/familjen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
@@ -133,6 +132,8 @@ for (const art of ['pointerdown', 'keydown']) addEventListener(art, anhalten);
 };
 const aufruf = `<section class="aufruf"><h2>Soll ich Ihnen einen Entwurf machen?</h2><p>Rufen Sie an oder schreiben Sie mir. Der Entwurf ist gratis und verpflichtet Sie zu nichts.</p><p class="knoepfe"><a class="knopf" href="tel:${tel}">${d.telefon} anrufen</a><a class="knopf hell" href="${entwurfMail}">E-Mail schreiben</a></p></section>`;
 
+// Desktop- und Handybild eines Projekts, für die Projektseite und die Startseite (dort das erste Projekt).
+const schau = (p, link, extra = '') => `<a class="schau${gibt(p.bild + '-handy') ? '' : ' allein'}" href="${esc(link)}" tabindex="-1" aria-hidden="true"><img class="gross" src="bilder/${p.bild}-gross.jpg" width="1280" height="808" alt=""${extra}>${gibt(p.bild + '-handy') ? `<img class="handy" src="bilder/${p.bild}-handy.jpg" width="692" height="1497" alt=""${extra}>` : ''}</a>`;
 const bilder = schritte(d);
 const schritt = (s, i) => `<li id="schritt-${i + 1}"><div class="text"><span class="nr" aria-hidden="true">${i + 1}</span><h3>${s[1]}</h3><p>${s[2]}</p></div><div class="bild">${bilder[i]}</div></li>`;
 
@@ -148,6 +149,10 @@ huelle('index.html', `${d.name}: Websites für Betriebe in ${d.ort}`, `Websites 
 <ol class="schritte">${S.slice(0, 4).map(schritt).join('\n')}</ol>
 <div class="gratis">${linie}<p><span class="hand">bis hierher gratis</span> Erst wenn Sie die Offerte annehmen, kostet es etwas.</p></div>
 <ol class="schritte" start="5">${S.slice(4).map((s, i) => schritt(s, i + 4)).join('\n')}</ol></section>
+
+<section class="arbeit"><h2>So sieht das fertig aus</h2>
+${schau(projekte[0], 'projekte.html', ' loading="lazy"')}
+<div class="angaben"><div><h3>${esc(projekte[0].titel)}</h3><p>${esc(projekte[0].art)}</p></div><a class="knopf" href="projekte.html">Alle Projekte ansehen</a></div></section>
 
 <section class="frei"><h2>Ihre Website gehört Ihnen</h2>
 <div class="vier"><div><h3>Alles auf Ihren Namen</h3><p>Domain und Hosting laufen auf Sie, nicht auf mich.</p></div>
@@ -176,7 +181,7 @@ huelle('projekte.html', `Projekte | ${d.name}`, `Websites, die ${d.person} von $
 <section class="titelblock"><h1>Websites, die ich gebaut habe</h1><p>Diese Websites sind online. Öffnen Sie sie und schauen Sie sich um.</p>
 <nav class="projektliste" aria-label="Projekte">${projekte.map(p => `<a href="#${p.bild}">${esc(p.titel)}</a>`).join('')}</nav></section>
 <div class="projekte">${projekte.map(p => `<section class="projekt" id="${p.bild}"><div class="projektkopf"><h2>${esc(p.titel)}</h2><p>${esc(p.art)}</p></div>
-<a class="schau${gibt(p.bild + '-handy') ? '' : ' allein'}" href="${esc(p.link)}" tabindex="-1" aria-hidden="true"><img class="gross" src="bilder/${p.bild}-gross.jpg" width="1280" height="808" alt="">${gibt(p.bild + '-handy') ? `<img class="handy" src="bilder/${p.bild}-handy.jpg" width="692" height="1497" alt="">` : ''}</a>
+${schau(p, p.link)}
 <div class="angaben"><p>${esc(p.text)}</p><p><span class="ziel">${esc(p.linktext)}</span><a class="knopf" href="${esc(p.link)}">Website öffnen</a></p></div></section>`).join('\n')}</div>
 ${aufruf}`);
 

@@ -105,6 +105,8 @@ details p{padding:0 48px 22px 0;max-width:38em}
 .angaben{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:40px}
 .angaben p+p{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
 .ziel{font-size:17px;overflow-wrap:anywhere}
+.arbeit{padding-top:0}.arbeit .schau{margin-top:36px}.arbeit .handy{border-radius:clamp(8px,1.7vw,22px)}
+.arbeit .angaben{margin-top:44px}.arbeit .angaben p{margin-top:6px}
 /* Füllt den Bildschirm, damit der Pfeil zum Formular immer an der unteren Kante steht. */
 .kontakt{background:var(--himmel);padding-block:clamp(36px,5vw,72px) 20px;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;flex-direction:column}
 .pfeil{position:sticky;bottom:20px;align-self:center;margin-top:auto;display:grid;place-items:center;flex:none;width:48px;height:48px;border:2px solid #000;border-radius:50%;background:#fff}
