@@ -164,10 +164,10 @@ if (/^#schritt-[1-8]$/.test(location.hash)) location.replace('ablauf.html' + loc
 <figure><div class="schaufenster"><div class="fenster"><p>${esc(H.linktext)}</p><img src="bilder/${H.bild}-gross.jpg" width="1280" height="808" alt="Startseite der Website ${esc(H.titel)} auf dem Computer" fetchpriority="high"></div><img class="handy" src="bilder/${H.bild}-handy.jpg" width="692" height="1497" alt="Dieselbe Website auf dem Handy"></div>
 <figcaption><span><strong>${esc(H.titel)}</strong><br>${esc(H.art)}</span><a href="${esc(H.link)}">Website öffnen</a></figcaption></figure></section>
 
-<section class="kurz" id="ablauf"><h2>Erst sehen, dann entscheiden.</h2><p class="lead">In vier Schritten zu Ihrer neuen Website.</p>
+<section class="kurz" id="ablauf"><h2>Starten Sie jetzt mit Ihrer Website</h2><p class="lead">So läuft es ab, in vier Schritten.</p>
 <div class="weg"><p class="frist"><span class="hand">bis hierher kostenlos</span>${linie}</p>
 <ol>${KURZ.map(([t, x]) => `<li><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol></div>
-<p class="knoepfe"><a class="knopf hell" href="ablauf.html">Alle acht Schritte ansehen</a></p></section>
+<p class="knoepfe"><a class="knopf" href="kontakt.html#nachricht">Kostenlosen Entwurf anfragen</a><a class="knopf hell" href="ablauf.html">Alle acht Schritte ansehen</a></p></section>
 
 <section class="arbeit"><h2>Weitere Websites von mir</h2>
 <div class="paar">${projekte.slice(1, 3).map(p => `<div>${schau(p, 'projekte.html#' + p.bild, ' loading="lazy"')}<h3>${esc(p.titel)}</h3><p>${esc(p.art)}. ${esc(p.text)}</p></div>`).join('')}</div>
