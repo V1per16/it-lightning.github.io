@@ -158,9 +158,9 @@ huelle('index.html', `${d.name}: Websites für Betriebe in ${d.ort}`, `Websites 
 // Alte Links auf einen einzelnen Schritt führen auf die Ablauf-Seite.
 if (/^#schritt-[1-8]$/.test(location.hash)) location.replace('ablauf.html' + location.hash);
 </script>
-<section class="held"><div class="heldtext"><h1>Wer Sie sucht, soll Sie auch finden.</h1>
-<div><p>Ich bin ${d.person} und baue Websites für kleine Betriebe in ${d.ort} und Umgebung.</p>
-<p class="knoepfe"><a class="knopf" href="ablauf.html">So läuft es ab</a><a class="knopf hell" href="tel:${tel}">${d.telefon}</a></p></div></div>
+<section class="held"><div><h1>Wer Sie sucht, soll Sie auch finden.</h1>
+<p>Ich bin ${d.person} und baue Websites für kleine Betriebe in ${d.ort} und Umgebung.</p>
+<p class="knoepfe"><a class="knopf" href="ablauf.html">So läuft es ab</a><a class="knopf hell" href="tel:${tel}">${d.telefon}</a></p></div>
 <figure><div class="schaufenster"><div class="fenster"><p>${esc(H.linktext)}</p><img src="bilder/${H.bild}-gross.jpg" width="1280" height="808" alt="Startseite der Website ${esc(H.titel)} auf dem Computer" fetchpriority="high"></div><img class="handy" src="bilder/${H.bild}-handy.jpg" width="692" height="1497" alt="Dieselbe Website auf dem Handy"></div>
 <figcaption><span><strong>${esc(H.titel)}</strong><br>${esc(H.art)}</span><a href="${esc(H.link)}">Website öffnen</a></figcaption></figure></section>
 

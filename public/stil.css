@@ -42,19 +42,17 @@ section{padding:var(--luft) var(--rand)}
 .knopf.hell{background:transparent;color:var(--tinte);border-color:#9aa8b6}
 .knopf.hell:hover{background:transparent;border-color:var(--tinte)}
 
-/* Startseite: zuerst der Satz, dann eine fertige Website in voller Breite */
-.held{background:var(--papier);padding-block:clamp(28px,4vw,52px) clamp(56px,7vw,96px)}
-.heldtext{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px clamp(32px,6vw,88px);align-items:end}
-.heldtext p:first-child{font-size:20px;line-height:1.5}.heldtext .knoepfe{margin-top:22px}
-.held figure{margin-top:clamp(36px,4vw,56px)}
-.schaufenster{position:relative;padding-right:5.5%}
-.fenster{overflow:hidden;border:1px solid var(--linie);border-radius:10px;background:#fff;box-shadow:0 30px 60px -34px rgb(20 38 60/.5)}
-.fenster p{padding:8px 18px;font-size:14px;line-height:1.5;color:var(--leise);border-bottom:1px solid var(--linie)}
+/* Startseite: Der Satz führt, die fertige Website daneben ist nur der Beleg. */
+.held{background:var(--papier);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px clamp(36px,6vw,88px);align-items:center;padding-block:clamp(44px,6vw,92px) clamp(60px,7.5vw,112px)}
+.held h1+p{margin-top:26px;font-size:20px;line-height:1.5;max-width:27em}
+.schaufenster{position:relative;padding-right:8%}
+.fenster{overflow:hidden;border:1px solid var(--linie);border-radius:10px;background:#fff;box-shadow:0 20px 40px -28px rgb(20 38 60/.5)}
+.fenster p{padding:6px 14px;font-size:13px;line-height:1.5;color:var(--leise);border-bottom:1px solid var(--linie)}
 /* Zeigt nur das obere Bild der Website, ohne den Abschnitt darunter */
 .fenster img{display:block;width:100%;height:auto;aspect-ratio:1280/662;object-fit:cover;object-position:top}
-.handy{position:absolute;right:0;bottom:-26px;width:17.5%;height:auto;border:1px solid var(--linie);border-radius:clamp(8px,1.3vw,18px);box-shadow:0 24px 44px -18px rgb(20 38 60/.55)}
-figcaption{display:flex;flex-wrap:wrap;gap:6px 40px;align-items:end;margin-top:20px;padding-right:25%;font-size:16px;line-height:1.5;color:var(--leise)}
-figcaption strong{color:var(--tinte);font-weight:600}figcaption a{color:var(--blau)}
+.handy{position:absolute;right:0;bottom:-22px;width:20%;height:auto;border:1px solid var(--linie);border-radius:clamp(8px,1.3vw,18px);box-shadow:0 16px 30px -14px rgb(20 38 60/.5)}
+figcaption{display:flex;flex-wrap:wrap;gap:6px 40px;align-items:end;margin-top:36px;font-size:16px;line-height:1.5;color:var(--leise)}
+figcaption span{text-wrap:balance}figcaption strong{color:var(--tinte);font-weight:600}figcaption a{color:var(--blau)}
 
 /* Der kurze Ablauf: Die rote Linie reicht über die drei Schritte, die nichts kosten. */
 .weg{margin-top:clamp(36px,4.5vw,60px);--spalt:clamp(24px,3vw,44px)}
@@ -186,10 +184,10 @@ button.knopf{font-family:inherit;cursor:pointer}
 @media(max-width:1040px){.schritte li{grid-template-columns:minmax(0,1fr)}.frei dl>div{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){
 body{font-size:17px}.kopf nav,.schwebt nav{gap:clamp(10px,3.6vw,26px)}.kopf.schwebt{padding-inline:20px}
-.heldtext,.frei,.weiter,.fragen,.drei,.fuss{grid-template-columns:minmax(0,1fr)}
+.held,.frei,.weiter,.fragen,.drei,.fuss{grid-template-columns:minmax(0,1fr)}
 .liste li{grid-template-columns:minmax(0,1fr)}.liste strong{text-align:left;margin-top:8px}
 .held h1{font-size:clamp(40px,11vw,64px)}
-.schaufenster{padding-right:13%}.fenster p{padding:6px 12px;font-size:13px}.fenster img{aspect-ratio:1280/808}.schaufenster .handy{width:23%;bottom:-22px}figcaption{margin-top:36px;padding-right:0}
+.held figure{max-width:min(400px,86%)}
 /* Kurzer Ablauf untereinander, das «kostenlos» steht nach dem dritten Schritt. */
 .weg{display:grid}.weg ol{display:contents}.weg li{padding:20px 0}.weg li+li{border-top:1px solid var(--linie)}
 .weg li:nth-child(-n+3){order:1}.weg .frist{order:2;width:100%}.weg li:nth-child(4){order:3;border:0}.frist .linie{margin-bottom:4px}
