@@ -14,7 +14,7 @@ const agbDatei = new URL('inhalt/agb.md', import.meta.url);
 const agb = existsSync(agbDatei) ? readFileSync(agbDatei, 'utf8') : '';
 // Einfaches Markdown: # und ## Titel, - Listen, **fett**, Leerzeile = neuer Absatz.
 const md = t => t.trim().split(/\n\s*\n/).flatMap(b => b.split(/\n(?=#)|(?<=^#.*)\n/m)).map(b => {
-  const f = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  const f = x => esc(x).replace(/CHF (?=\d)/g, 'CHF&#160;').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   if (b.startsWith('## ')) return `<h2>${f(b.slice(3))}</h2>`;
   if (b.startsWith('# ')) return `<h1>${f(b.slice(2))}</h1>`;
   if (/^- /.test(b)) return `<ul>${b.split(/\n(?=- )/).map(x => `<li>${f(x.slice(2))}</li>`).join('')}</ul>`;
@@ -38,12 +38,14 @@ const S = [
 const FRAGEN = [
   ['Was kostet eine Website?', `Eine einzelne Seite ${chf(P.pakete[0].preis)}, eine Website mit bis zu 5 Seiten ${chf(P.pakete[1].preis)}. Sie bekommen den Fixpreis schriftlich, bevor Sie sich entscheiden. Entwurf und Offerte sind gratis.`],
   ['Und wenn mir der Entwurf nicht gefällt?', 'Dann sagen Sie es mir. Ich lösche ihn, und Sie zahlen nichts.'],
-  ['Was kostet es nachher?', 'Eine Website braucht eine Internetadresse (Domain) und einen Platz im Netz (Hosting). Beides kostet jedes Jahr etwas. Die Beträge stehen in der Offerte. Änderungen zahlen Sie nur, wenn Sie welche brauchen, oder über die Betreuung.'],
+  ['Was kostet es nachher?', 'Eine Website braucht eine Internetadresse (Domain) und einen Platz im Netz (Hosting). Beides kostet jedes Jahr etwas. Die Beträge stehen in der Offerte. Änderungen zahlen Sie nach Aufwand oder über die freiwillige Betreuung.'],
   ['Was passiert, wenn Sie aufhören?', 'Ihre Website läuft weiter. Sie haben alle Dateien und Zugänge und können mit jemand anderem weitermachen. Ist die Website noch nicht fertig und kann ich sie auch 30 Tage nach der vereinbarten Lieferzeit nicht liefern, dürfen Sie zurücktreten und bekommen Ihre Anzahlung ganz zurück.'],
-  ['Wie lange dauert es?', '3 bis 4 Wochen, sobald Ihre Anzahlung und alle Texte und Fotos bei mir sind. Bei einer Website mit bis zu 10 Seiten sind es eher 6 bis 8 Wochen.'],
-  ['Kann ich das nicht selber machen?', 'Doch, mit einem Baukasten wie Wix geht das. Es braucht einfach Ihre Zeit, am Anfang und bei jeder Änderung. Bei mir schauen Sie nur das Ergebnis an.'],
+  ['Wie lange dauert es?', '3 bis 4 Wochen, sobald Ihre Anzahlung und alle Texte und Fotos bei mir sind. Bei einer Website mit 6 bis 10 Seiten sind es eher 6 bis 8 Wochen.'],
+  ['Kann ich das nicht selber machen?', 'Doch, mit einem Baukasten wie Wix geht das. Es braucht einfach Ihre Zeit, am Anfang und bei jeder Änderung. Bei mir schicken Sie nur Stichworte und Fotos und sagen, was anders sein soll.'],
 ];
 
+// Für die Linkvorschau in WhatsApp, LinkedIn usw. braucht es die volle Adresse. Vorlage des Bildes: vorschaubild.html
+const SEITE = 'https://it-lightning.ch';
 const huelle = (datei, titel, beschrieb, inhalt, verborgen = !d.oeffentlich) => {
   const nav = [['index.html', 'Home', 'index.html'], ['index.html#ablauf', 'Ablauf', ''], ['preise.html', 'Preise', 'preise.html'], ['projekte.html', 'Projekte', 'projekte.html'], ['kontakt.html', 'Kontakt', 'kontakt.html']];
   writeFileSync(new URL('public/' + datei, import.meta.url), `<!DOCTYPE html>
@@ -53,7 +55,17 @@ const huelle = (datei, titel, beschrieb, inhalt, verborgen = !d.oeffentlich) => 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${titel}</title>
 <meta name="description" content="${beschrieb}">
-<meta name="claude:search" content="Website eines Webdesigners aus Winterthur für kleine Betriebe. Zeigt den Ablauf in acht Schritten mit gezeichneten Beispielen, dazu Projekte und Kontakt. Hellblau, Weiss und Schwarz mit Notizen in rotem Stift.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${d.name}">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="${titel}">
+<meta property="og:description" content="${beschrieb}">
+<meta property="og:url" content="${SEITE}/${datei.replace(/(index)?\.html$/, '')}">
+<meta property="og:image" content="${SEITE}/bilder/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${d.name}: Wer Sie sucht, soll Sie auch finden.">
+<meta name="twitter:card" content="summary_large_image">
 ${verborgen ? '<meta name="robots" content="noindex">\n' : ''}<link rel="preload" href="schrift/familjen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
@@ -133,6 +145,8 @@ for (const art of ['pointerdown', 'keydown']) addEventListener(art, anhalten);
 };
 const aufruf = `<section class="aufruf"><h2>Soll ich Ihnen einen Entwurf machen?</h2><p>Rufen Sie an oder schreiben Sie mir. Der Entwurf ist gratis und verpflichtet Sie zu nichts.</p><p class="knoepfe"><a class="knopf" href="tel:${tel}">${d.telefon} anrufen</a><a class="knopf hell" href="${entwurfMail}">E-Mail schreiben</a></p></section>`;
 
+// Desktop- und Handybild eines Projekts, für die Projektseite und die Startseite (dort das erste Projekt).
+const schau = (p, link, extra = '') => `<a class="schau${gibt(p.bild + '-handy') ? '' : ' allein'}" href="${esc(link)}" tabindex="-1" aria-hidden="true"><img class="gross" src="bilder/${p.bild}-gross.jpg" width="1280" height="808" alt=""${extra}>${gibt(p.bild + '-handy') ? `<img class="handy" src="bilder/${p.bild}-handy.jpg" width="692" height="1497" alt=""${extra}>` : ''}</a>`;
 const bilder = schritte(d);
 const schritt = (s, i) => `<li id="schritt-${i + 1}"><div class="text"><span class="nr" aria-hidden="true">${i + 1}</span><h3>${s[1]}</h3><p>${s[2]}</p></div><div class="bild">${bilder[i]}</div></li>`;
 
@@ -146,8 +160,12 @@ huelle('index.html', `${d.name}: Websites für Betriebe in ${d.ort}`, `Websites 
 <p class="lead">Telefonieren wir gerade? Dann tippen Sie links auf die Nummer, die ich Ihnen nenne.</p>
 <nav class="sprungliste" aria-label="Schritte">${S.map((s, i) => `<a href="#schritt-${i + 1}"><b>${i + 1}</b><span>${s[0]}</span></a>`).join('')}</nav>
 <ol class="schritte">${S.slice(0, 4).map(schritt).join('\n')}</ol>
-<div class="gratis">${linie}<p><span class="hand">bis hierher gratis</span> Erst wenn Sie die Offerte annehmen, kostet es etwas.</p></div>
+<div class="gratis">${linie}<p><span class="hand">bis hierher gratis</span> Erst wenn wir den Vertrag unterschreiben, kostet es etwas.</p></div>
 <ol class="schritte" start="5">${S.slice(4).map((s, i) => schritt(s, i + 4)).join('\n')}</ol></section>
+
+<section class="arbeit"><h2>So könnte es aussehen</h2>
+${schau(projekte[0], 'projekte.html', ' loading="lazy"')}
+<div class="angaben"><div><h3>${esc(projekte[0].titel)}</h3><p>${esc(projekte[0].art)}</p></div><a class="knopf" href="projekte.html">Alle Projekte ansehen</a></div></section>
 
 <section class="frei"><h2>Ihre Website gehört Ihnen</h2>
 <div class="vier"><div><h3>Alles auf Ihren Namen</h3><p>Domain und Hosting laufen auf Sie, nicht auf mich.</p></div>
@@ -176,7 +194,7 @@ huelle('projekte.html', `Projekte | ${d.name}`, `Websites, die ${d.person} von $
 <section class="titelblock"><h1>Websites, die ich gebaut habe</h1><p>Diese Websites sind online. Öffnen Sie sie und schauen Sie sich um.</p>
 <nav class="projektliste" aria-label="Projekte">${projekte.map(p => `<a href="#${p.bild}">${esc(p.titel)}</a>`).join('')}</nav></section>
 <div class="projekte">${projekte.map(p => `<section class="projekt" id="${p.bild}"><div class="projektkopf"><h2>${esc(p.titel)}</h2><p>${esc(p.art)}</p></div>
-<a class="schau${gibt(p.bild + '-handy') ? '' : ' allein'}" href="${esc(p.link)}" tabindex="-1" aria-hidden="true"><img class="gross" src="bilder/${p.bild}-gross.jpg" width="1280" height="808" alt="">${gibt(p.bild + '-handy') ? `<img class="handy" src="bilder/${p.bild}-handy.jpg" width="692" height="1497" alt="">` : ''}</a>
+${schau(p, p.link)}
 <div class="angaben"><p>${esc(p.text)}</p><p><span class="ziel">${esc(p.linktext)}</span><a class="knopf" href="${esc(p.link)}">Website öffnen</a></p></div></section>`).join('\n')}</div>
 ${aufruf}`);
 
@@ -208,11 +226,18 @@ document.querySelector('.nachricht form').addEventListener('submit', e => {
 
 // Hierhin führt Netlify nach dem Absenden des Formulars.
 huelle('danke.html', `Danke | ${d.name}`, 'Ihre Nachricht ist angekommen.', `
-<section class="titelblock danke"><h1>Danke, Ihre Nachricht ist angekommen</h1><p>Ich melde mich bei Ihnen. Wenn es eilt, rufen Sie mich an: <a href="tel:${tel}">${d.telefon}</a></p>
+<section class="titelblock danke"><h1>Danke, Ihre Nachricht ist angekommen</h1><p>Ich melde mich bei Ihnen. Wenn es eilt, rufen Sie mich an:<br><a href="tel:${tel}">${d.telefon}</a></p>
 <p class="knoepfe"><a class="knopf" href="index.html">Zur Startseite</a></p></section>`, true);
 
+// Netlify zeigt diese Seite bei falschen Adressen, auch in Unterordnern. Darum beginnen hier alle Pfade mit /.
+huelle('404.html', `Seite nicht gefunden | ${d.name}`, 'Diese Seite gibt es nicht.', `
+<section class="titelblock danke"><h1>Diese Seite gibt es nicht</h1><p>Vielleicht ist der Link alt oder die Adresse falsch geschrieben.</p>
+<p class="knoepfe"><a class="knopf" href="index.html">Zur Startseite</a></p></section>`, true);
+const fehlerseite = new URL('public/404.html', import.meta.url);
+writeFileSync(fehlerseite, readFileSync(fehlerseite, 'utf8').replace(/(href|src)="(?!#|\/|[a-z]+:)/g, '$1="/'));
+
 huelle('impressum.html', `Impressum und Datenschutz | ${d.name}`, `Impressum und Datenschutz von ${d.name}.`, `
-<section class="recht"><h1>Impressum und Datenschutz</h1><h2>Impressum</h2><p>${d.person} ${d.nachname} (${d.name})<br>${adresse}</p><p>${d.telefon}<br>${d.email}</p>
+<section class="recht"><h1>Impressum und Datenschutz</h1><h2>Impressum</h2><p>${d.person} ${d.nachname} (${d.name})<br>${adresse}</p><p><a href="tel:${tel}">${d.telefon}</a><br><a href="mailto:${d.email}">${d.email}</a></p>
 <h2 id="datenschutz">Datenschutz</h2><p>Diese Website misst nicht, wer sie besucht. Cookies gibt es nur beim Captcha auf der Kontaktseite. Schriften und Bilder liegen auf demselben Server wie die Website.</p><p>Beim Aufruf einer Seite speichert der Hosting-Anbieter Netlify (USA) technische Angaben wie IP-Adresse und Uhrzeit, damit die Website sicher läuft.</p><p>Auch das Kontaktformular läuft über Netlify. Der Anbieter speichert Ihren Namen, Ihre E-Mail-Adresse, Ihre Nachricht und, falls Sie sie angeben, Ihre Telefonnummer in den USA, lässt sie vom Dienst Akismet auf Spam prüfen und schickt sie mir per E-Mail. Möchten Sie das nicht, rufen Sie mich an oder schreiben Sie mir direkt.</p><p>Gegen automatische Nachrichten schützt auf der Kontaktseite das Captcha reCAPTCHA von Google (USA). Sobald Sie die Seite öffnen, erhält Google Angaben wie Ihre IP-Adresse, Ihren Browser und Ihr Verhalten auf der Seite und setzt ein Cookie. So wird geprüft, ob ein Mensch das Formular ausfüllt.</p><p>Wenn Sie anrufen oder schreiben, brauche ich Ihre Angaben nur, um Ihnen zu antworten und einen Auftrag auszuführen. Sie können jederzeit fragen, was ich gespeichert habe, und verlangen, dass ich es lösche.</p></section>`);
 if (agb) huelle('agb.html', `AGB | ${d.name}`, `Allgemeine Geschäftsbedingungen von ${d.name}.`, `<section class="recht">${md(agb)}</section>`);
 writeFileSync(new URL('public/logo.svg', import.meta.url), zeichen('#6590da'));

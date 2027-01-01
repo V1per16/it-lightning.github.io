@@ -15,7 +15,7 @@ h3{font-size:clamp(23px,2.1vw,28px);line-height:1.15}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.07em}
 :focus-visible{outline:3px solid var(--rot);outline-offset:3px}
 svg{display:block;width:100%;height:auto;overflow:visible;font-family:Atkinson,sans-serif}
-a[href^="tel:"]{font-family:Familjen,system-ui,sans-serif;font-weight:600;font-size:1.06em}
+a[href^="tel:"]{font-family:Familjen,system-ui,sans-serif;font-weight:600;font-size:1.06em;white-space:nowrap}
 .hand{font-family:Reenie,cursive;fill:var(--rot);color:var(--rot)}
 section{padding:clamp(56px,8vw,112px) var(--rand)}
 .lead{margin-top:16px;max-width:36em}
@@ -38,7 +38,7 @@ section{padding:clamp(56px,8vw,112px) var(--rand)}
 .knopf{display:inline-flex;align-items:center;min-height:52px;padding:8px 22px;background:#000;color:#fff;border:2px solid #000;border-radius:8px;text-decoration:none;font-weight:600}
 .knopf.hell{background:transparent;color:#000}
 .knopf:hover{background:#fff;color:#000}
-figure{margin:0}figcaption{margin-top:12px;font-size:15px}
+figure{margin:0}/* Eingerückt wie der Rahmen der Skizze */figcaption{margin-top:12px;padding-left:3.3%;font-size:15px}
 
 .ablauf{display:grid;grid-template-columns:176px minmax(0,1fr);column-gap:clamp(32px,5vw,72px)}
 .ablauf>*{grid-column:2}
@@ -102,9 +102,11 @@ details p{padding:0 48px 22px 0;max-width:38em}
 .schau img{display:block;height:auto;border:2px solid #000}
 .gross{width:100%}
 .handy{position:absolute;right:0;bottom:-18px;width:21%;border-radius:clamp(8px,.9vw,12px)}
-.angaben{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:40px}
+.angaben{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:40px}.projekt .angaben{align-content:space-between}
 .angaben p+p{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
 .ziel{font-size:17px;overflow-wrap:anywhere}
+.arbeit{padding-top:0}.arbeit .schau,.arbeit .angaben{max-width:720px}.arbeit .schau{margin-top:36px}
+.arbeit .angaben{margin-top:44px;row-gap:30px}.arbeit .angaben p{margin-top:6px}
 /* Füllt den Bildschirm, damit der Pfeil zum Formular immer an der unteren Kante steht. */
 .kontakt{background:var(--himmel);padding-block:clamp(36px,5vw,72px) 20px;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;flex-direction:column}
 .pfeil{position:sticky;bottom:20px;align-self:center;margin-top:auto;display:grid;place-items:center;flex:none;width:48px;height:48px;border:2px solid #000;border-radius:50%;background:#fff}
@@ -145,8 +147,7 @@ button.knopf{font:inherit;font-weight:600;cursor:pointer}
 @media(max-width:1040px){.vier{grid-template-columns:repeat(2,minmax(0,1fr))}.schritte li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){
 .vier{gap:22px 18px}.vier h3{font-size:20px}
-body{font-size:17px}.kopfraum{height:106px}.kopf .marke{padding-bottom:0}
-.schwebt{justify-content:center}.schwebt .marke{display:none}.kopf nav,.schwebt nav{gap:clamp(10px,3.6vw,26px)}.kopf.schwebt{padding-inline:12px}
+body{font-size:17px}.kopf nav,.schwebt nav{gap:clamp(10px,3.6vw,26px)}.kopf.schwebt{padding-inline:20px}
 .liste li{grid-template-columns:minmax(0,1fr)}.liste strong{text-align:left;margin-top:8px}
 .held,.fragen,.drei,.fuss{grid-template-columns:minmax(0,1fr)}
 .ablauf{grid-template-columns:50px minmax(0,1fr);column-gap:14px}.ablauf>h2,.ablauf>.lead{grid-column:1/-1}
@@ -156,8 +157,15 @@ body{font-size:17px}.kopfraum{height:106px}.kopf .marke{padding-bottom:0}
 .text{grid-template-columns:36px minmax(0,1fr)}.nr{grid-row:1;font-size:40px;line-height:.75}.text>p{grid-column:1/-1}.bild{padding:10px}
 .drei{gap:28px}.gratis p{display:block}.gratis .hand{font-size:clamp(34px,11.5vw,54px);white-space:nowrap;display:inline-block;margin-bottom:6px}
 .nachricht,.kontakt dl div{grid-template-columns:minmax(0,1fr)}
-.kontakt{min-height:calc(100vh - 106px);min-height:calc(100svh - 106px)}
+/* Auf hohen Bildschirmen nicht ganz füllen, sonst bleibt zu viel leere Fläche. Der Rest verteilt sich über und unter den Kontaktangaben, statt sich unten zu sammeln. */
+.kontakt{min-height:min(640px,calc(100svh - 72px))}.kontakt dl{margin-block:auto}.kontakt>p{margin-bottom:28px}.pfeil{margin-top:28px}
 .projektliste{grid-template-columns:repeat(2,minmax(0,1fr))}.projektliste a{font-size:19px}
+}
+/* Logo und Menü untereinander */
+@media(max-width:600px){
+.kopfraum{height:106px}.kopf .marke{padding-bottom:0}.kopf nav{flex-basis:100%}
+.schwebt{justify-content:center}.schwebt .marke{display:none}.kopf.schwebt nav{flex-basis:auto}.kopf.schwebt{padding-inline:12px}
+.kontakt{min-height:min(640px,calc(100svh - 106px))}
 }
 @media(max-width:680px){.projekte{grid-template-columns:minmax(0,1fr)}.projekt h2{font-size:34px}}
 /* Auf niedrigen Bildschirmen steht der Pfeil rechts, damit er die Kontaktangaben nicht verdeckt. */
