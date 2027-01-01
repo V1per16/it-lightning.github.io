@@ -147,7 +147,7 @@ const schritt = (s, i) => `<li id="schritt-${i + 1}"><div class="text"><span cla
 const KURZ = [
   ['Wir telefonieren', 'Ich frage, was Ihr Betrieb macht und was Ihre Kundschaft online finden soll.'],
   ['Sie bekommen einen Entwurf', 'Ich gestalte eine erste Seite für Ihren Betrieb. Gefällt sie Ihnen nicht, lösche ich sie.'],
-  ['Sie erhalten eine Offerte', 'Fixpreis, Umfang und Termin stehen schriftlich darin. Sie entscheiden in Ruhe.'],
+  ['Sie erhalten eine Offerte', 'Fixpreis, Umfang und Termin stehen schriftlich darin, laufende Kosten sind einzeln aufgeführt.'],
   ['Ich baue Ihre Website', 'Sie schicken mir Stichworte und Fotos und korrigieren. Online geht sie erst, wenn Sie zugestimmt haben.'],
 ];
 const H = projekte[0];
