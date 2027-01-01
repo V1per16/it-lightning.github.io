@@ -4,37 +4,51 @@
       "name": "Eine Seite",
       "kurz": "1 Seite",
       "preis": 990,
-      "fuer": "Wenn Sie kurz zeigen möchten, was Sie anbieten und wie man Sie erreicht.",
-      "text": "Angebot, Preise, Öffnungszeiten und Kontakt untereinander auf einer Seite.",
-      "lieferzeit": "3 bis 4 Wochen"
+      "fuer": "Ihre Kundschaft sieht sofort, was Sie anbieten und wie man Sie erreicht.",
+      "lieferzeit": "3 bis 4 Wochen",
+      "beispiel": [
+        "Angebot und Preise",
+        "Öffnungszeiten",
+        "Kontakt und Anfahrt"
+      ]
     },
     {
       "name": "Bis 5 Seiten",
       "kurz": "Bis 5",
       "preis": 1490,
-      "fuer": "Wenn Sie Ihr Angebot und Ihren Betrieb näher vorstellen möchten.",
-      "text": "Zum Beispiel Start, Angebot, Preise, Über uns und Kontakt.",
+      "fuer": "Sie zeigen Ihr Angebot ausführlich und stellen Ihren Betrieb vor.",
       "lieferzeit": "3 bis 4 Wochen",
-      "vorausgewaehlt": true
+      "vorausgewaehlt": true,
+      "beispiel": [
+        "Start und Über uns",
+        "Angebot und Preise",
+        "Kontakt und Anfahrt"
+      ]
     },
     {
       "name": "Bis 10 Seiten",
       "kurz": "Bis 10",
       "preis": 2490,
-      "fuer": "Wenn jede Leistung oder jeder Bereich eine eigene Seite braucht.",
-      "text": "Zum Beispiel Start, Über uns und Kontakt, dazu eine Seite für jede Leistung.",
-      "lieferzeit": "6 bis 8 Wochen"
+      "fuer": "Jede Leistung bekommt ihre eigene Seite und wird genau erklärt.",
+      "lieferzeit": "6 bis 8 Wochen",
+      "beispiel": [
+        "Start und Über uns",
+        "Eine Seite pro Leistung",
+        "Kontakt und Anfahrt"
+      ]
     }
   ],
   "stundenansatz": 90,
   "selbst": 390,
   "betreuung": 39,
   "inbegriffen": [
-    "Kostenloser Entwurf und schriftliche Offerte",
+    "Für Ihren Betrieb gestaltet, für Handy und Computer",
+    "Texte, die ich aus Ihren Stichworten schreibe",
     "Zwei Korrekturrunden",
-    "Bis zu zwei Besprechungen von je höchstens einer Stunde",
+    "Zwei Besprechungen, je bis zu einer Stunde",
     "Impressum und Datenschutzerklärung eingebaut",
-    "Alle Dateien und Zugänge, sobald die Website bezahlt ist",
-    "Fehler, die ich gemacht habe, behebe ich zwei Jahre lang kostenlos"
+    "Aufgeschaltet unter Ihrer Internetadresse",
+    "Alle Dateien und Zugänge für Sie",
+    "Zwei Jahre lang behebe ich meine Fehler kostenlos"
   ]
 }

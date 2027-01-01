@@ -27,14 +27,13 @@ const S = [
   ['Telefonat', 'Wir telefonieren', 'Ich frage, was Ihr Betrieb macht und was Ihre Kundschaft online finden soll. Das dauert ein paar Minuten.'],
   ['Entwurf', 'Sie bekommen einen Entwurf', 'Ich gestalte eine erste Seite für Ihren Betrieb und schicke Ihnen den Link. Gefällt sie Ihnen nicht, lösche ich sie.'],
   ['Gespräch', 'Wir besprechen, was Sie brauchen', 'Welche Seiten soll es geben? Haben Sie schon eine Internetadresse? Wer ändert später die Preise, Sie oder ich? Das klären wir am Telefon oder per Zoom, auf Wunsch auch bei Ihnen vor Ort.'],
-  ['Offerte', 'Sie erhalten eine schriftliche Offerte', 'Darin stehen der Fixpreis, der Umfang, die Korrekturrunden und der Termin. Laufende Kosten wie Domain und Hosting sind einzeln aufgeführt.'],
-  ['Vertrag', 'Wir unterschreiben, Sie zahlen an', 'Wenn Sie Ja sagen, halten wir alles in einem Vertrag fest. Die Hälfte des Preises zahlen Sie jetzt an. Sobald sie da ist, fange ich an.'],
-  ['Inhalte', 'Sie schicken mir Texte und Fotos', 'Preise, Öffnungszeiten, Logo und Bilder. Stichworte genügen, ich schreibe daraus die Texte. Je früher alles da ist, desto früher ist die Website fertig.'],
-  ['Umsetzung', 'Ich baue, Sie korrigieren', 'Sie sehen die Website über einen privaten Link und sagen mir, was anders sein soll. Online geht sie erst, wenn Sie schriftlich zugestimmt haben.'],
-  ['Online', 'Ihre Website geht online', 'Nach der zweiten Hälfte des Preises schalte ich die Website unter Ihrer Adresse auf und prüfe sie auf Handy und Computer. Danach bekommen Sie alle Dateien und Zugänge.'],
+  ['Offerte', 'Sie erhalten eine schriftliche Offerte', 'Darin steht, was Sie bekommen, bis wann und zu welchem Fixpreis. Laufende Kosten wie Domain und Hosting sind einzeln aufgeführt.'],
+  ['Vertrag', 'Wir halten alles im Vertrag fest', 'So haben Sie schriftlich, was ich für Sie baue. Die Hälfte des Preises zahlen Sie jetzt an. Sobald sie da ist, fange ich an.'],
+  ['Inhalte', 'Ich schreibe Ihre Texte', 'Stichworte von Ihnen genügen. Dazu brauche ich Preise, Öffnungszeiten, Logo und Fotos. Je früher alles da ist, desto früher ist die Website fertig.'],
+  ['Umsetzung', 'Ihre Website entsteht', 'Sie sehen sie über einen privaten Link und sagen mir, was anders sein soll. Zwei Korrekturrunden sind dabei. Online geht sie erst, wenn Sie schriftlich zugestimmt haben.'],
+  ['Online', 'Ihre Website geht online', 'Ich schalte sie unter Ihrer Adresse auf und prüfe sie auf Handy und Computer. Sie bekommen alle Dateien und Zugänge. Die zweite Hälfte des Preises zahlen Sie kurz vorher.'],
 ];
 const FRAGEN = [
-  ['Was kostet eine Website?', `Eine einzelne Seite ${chf(P.pakete[0].preis)}, eine Website mit bis zu 5 Seiten ${chf(P.pakete[1].preis)}. Sie bekommen den Fixpreis schriftlich, bevor Sie sich entscheiden. Entwurf und Offerte sind kostenlos.`],
   ['Und wenn mir der Entwurf nicht gefällt?', 'Dann sagen Sie es mir. Ich lösche ihn, und Sie zahlen nichts.'],
   ['Was kostet es nachher?', 'Eine Website braucht eine Internetadresse (Domain) und einen Platz im Netz (Hosting). Beides kostet jedes Jahr etwas. Die Beträge stehen in der Offerte. Änderungen zahlen Sie nach Aufwand oder über die freiwillige Betreuung.'],
   ['Was passiert, wenn Sie aufhören?', 'Ihre Website läuft weiter. Sie haben alle Dateien und Zugänge und können mit jemand anderem weitermachen. Ist die Website noch nicht fertig und kann ich sie auch 30 Tage nach der vereinbarten Lieferzeit nicht liefern, dürfen Sie zurücktreten und bekommen Ihre Anzahlung ganz zurück.'],
@@ -136,7 +135,7 @@ for (const art of ['pointerdown', 'keydown']) addEventListener(art, anhalten);
 </html>
 `);
 };
-const aufruf = `<section class="aufruf"><h2>Soll ich Ihnen einen Entwurf machen?</h2><p>Schreiben Sie mir oder rufen Sie an. Der Entwurf ist kostenlos und verpflichtet Sie zu nichts.</p><p class="knoepfe"><a class="knopf" href="kontakt.html#nachricht">Kostenlosen Entwurf anfragen</a><a class="knopf hell" href="tel:${tel}">${d.telefon} anrufen</a></p></section>`;
+const aufruf = `<section class="aufruf"><h2>Sehen Sie Ihre neue Website, bevor Sie sich entscheiden</h2><p>Ich gestalte eine erste Seite für Ihren Betrieb. Der Entwurf ist kostenlos und verpflichtet Sie zu nichts.</p><p class="knoepfe"><a class="knopf" href="kontakt.html#nachricht">Kostenlosen Entwurf anfragen</a><a class="knopf hell" href="tel:${tel}">${d.telefon} anrufen</a></p></section>`;
 
 // Desktop- und Handybild eines Projekts, für die Projektseite und die Startseite.
 const schau = (p, link, extra = '') => `<a class="schau${gibt(p.bild + '-handy') ? '' : ' allein'}" href="${esc(link)}" tabindex="-1" aria-hidden="true"><img class="gross" src="bilder/${p.bild}-gross.jpg" width="1280" height="808" alt=""${extra}>${gibt(p.bild + '-handy') ? `<img class="handy" src="bilder/${p.bild}-handy.jpg" width="692" height="1497" alt=""${extra}>` : ''}</a>`;
@@ -147,8 +146,8 @@ const schritt = (s, i) => `<li id="schritt-${i + 1}"><div class="text"><span cla
 const KURZ = [
   ['Wir telefonieren', 'Ich frage, was Ihr Betrieb macht und was Ihre Kundschaft online finden soll.'],
   ['Sie bekommen einen Entwurf', 'Ich gestalte eine erste Seite für Ihren Betrieb. Gefällt sie Ihnen nicht, lösche ich sie.'],
-  ['Sie erhalten eine Offerte', 'Fixpreis, Umfang und Termin stehen schriftlich darin, laufende Kosten sind einzeln aufgeführt.'],
-  ['Ich baue Ihre Website', 'Sie schicken mir Stichworte und Fotos und korrigieren. Online geht sie erst, wenn Sie zugestimmt haben.'],
+  ['Sie erhalten eine Offerte', 'Sie haben schriftlich, was Sie bekommen, bis wann und zu welchem Fixpreis.'],
+  ['Ihre Website entsteht', 'Aus Ihren Stichworten und Fotos baue ich die fertige Website. Online geht sie erst, wenn Sie zugestimmt haben.'],
 ];
 const H = projekte[0];
 huelle('index.html', `${d.name}: Websites für Betriebe in ${d.ort}`, `Websites für kleine Betriebe in ${d.ort} und Umgebung. Zum Fixpreis, mit kostenlosem Entwurf.`, `
@@ -178,8 +177,8 @@ if (/^#schritt-[1-8]$/.test(location.hash)) location.replace('ablauf.html' + loc
 <div><dt>Keine Mindestlaufzeit</dt><dd>Die Betreuung ist freiwillig und jeden Monat kündbar.</dd></div>
 <div><dt>Es geht auch ohne mich</dt><dd>Falls ich aufhöre oder lange krank bin, haben Sie alles, um mit jemand anderem weiterzumachen.</dd></div></dl></section>
 
-<section class="weiter"><div><h2>Was kostet das?</h2><p class="lead">Ein Fixpreis, den Sie schriftlich haben, bevor Sie sich entscheiden.</p><p class="knoepfe"><a class="knopf hell" href="preise.html">Preise im Detail</a></p></div>
-<dl>${P.pakete.map(x => `<div><dt>${esc(x.name)}</dt><dd>${chf(x.preis)}</dd></div>`).join('')}</dl></section>
+<section class="weiter"><div><h2>Ihre Website zum Fixpreis</h2><p class="lead">Gestaltung, Texte und Korrekturen sind dabei. Den Preis haben Sie vorher schriftlich.</p><p class="knoepfe"><a class="knopf hell" href="preise.html">Alle Pakete ansehen</a></p></div>
+<dl>${P.pakete.map(x => `<div><dt>${esc(x.name)}<span>${esc(x.fuer)}</span></dt><dd>${chf(x.preis)}</dd></div>`).join('')}</dl></section>
 ${aufruf}`);
 
 huelle('ablauf.html', `Ablauf | ${d.name}`, `Vom ersten Telefonat bis zur fertigen Website: so läuft es bei ${d.name} ab, in acht Schritten.`, `
@@ -193,14 +192,14 @@ huelle('ablauf.html', `Ablauf | ${d.name}`, `Vom ersten Telefonat bis zur fertig
 <p class="erfunden">Die Velowerkstatt in den Bildern ist erfunden.</p></section>
 ${aufruf}`);
 
-huelle('preise.html', `Preise | ${d.name}`, `Was eine Website bei ${d.name} kostet, einmal und später.`, `
-<section class="titelblock"><h1>Was es kostet</h1><p>Das zahlen Sie einmal: die Hälfte bei Vertragsabschluss, die Hälfte, bevor die Website online geht. Domain und Hosting kommen dazu und stehen in der Offerte.</p></section>
+huelle('preise.html', `Preise | ${d.name}`, `Was Sie bei ${d.name} bekommen und was es kostet, einmal und später.`, `
+<section class="titelblock"><h1>Das bekommen Sie zum Fixpreis</h1><p>Ich gestalte, schreibe und baue Ihre Website und schalte sie auf. Der Preis steht schriftlich fest, bevor ich anfange.</p></section>
 <section class="preise"><fieldset class="umschalter"><legend>Paket wählen</legend>${P.pakete.map((x, i) => `<input type="radio" name="paket" id="paket-${i + 1}"${x.vorausgewaehlt ? ' checked' : ''}><label for="paket-${i + 1}">${esc(x.kurz)}</label>`).join('')}</fieldset>
-<ul class="karten">${P.pakete.map((x, i) => `<li><h2>${esc(x.name)}</h2><strong>${chf(x.preis)}</strong><p>${esc(x.fuer)}</p><p class="drin">${esc(x.text)}</p><p class="zeit">Fertig in ${esc(x.lieferzeit)}*</p><a class="knopf" href="kontakt.html?paket=${i + 1}#nachricht">${esc(x.name)} anfragen</a></li>`).join('')}</ul>
-<p class="ab">* Die Zeit läuft, sobald Ihre Anzahlung und alle Texte und Fotos bei mir sind.</p>
-<div class="dabei"><h2>In jedem Paket dabei</h2><ul>${P.inbegriffen.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-<h2 class="spaeter">Später, nur wenn Sie es brauchen</h2>
-<ul class="liste klein"><li><h3>Änderungen nach Aufwand</h3><p>Den Preis nenne ich Ihnen, bevor ich anfange.</p><strong>${chf(P.stundenansatz)} pro Stunde</strong></li><li><h3>Betreuung</h3><p>Bis 30 Minuten kleine Änderungen im Monat, zum Beispiel Preise, Fotos und Öffnungszeiten. Jeden Monat kündbar.</p><strong>${chf(P.betreuung)} pro Monat</strong></li></ul></section>
+<ul class="karten">${P.pakete.map((x, i) => `<li><h2>${esc(x.name)}</h2><p class="fuer">${esc(x.fuer)}</p><div class="drin"><p>Zum Beispiel mit</p><ul class="haken">${x.beispiel.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div><strong>${chf(x.preis)}</strong><p class="zeit">Fertig in ${esc(x.lieferzeit)}*</p><a class="knopf" href="kontakt.html?paket=${i + 1}#nachricht">${esc(x.name)} anfragen</a></li>`).join('')}</ul>
+<p class="ab">* Die Zeit läuft, sobald Ihre Anzahlung und alle Texte und Fotos bei mir sind.<br>Domain und Hosting kommen dazu. <a href="#kosten">Zahlung und weitere Kosten</a></p>
+<div class="dabei"><h2>Das ist immer dabei</h2><ul class="haken">${P.inbegriffen.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+<h2 class="spaeter" id="kosten">Zahlung und weitere Kosten</h2>
+<ul class="liste klein"><li><h3>Zahlung</h3><p>Die Hälfte bei Vertragsabschluss, die Hälfte, bevor die Website online geht.</p><strong>In zwei Hälften</strong></li><li><h3>Domain und Hosting</h3><p>Ihre Internetadresse und der Platz im Netz. Beides läuft auf Sie, und Sie zahlen es direkt dem Anbieter.</p><strong>Steht in der Offerte</strong></li><li><h3>Änderungen nach Aufwand</h3><p>Nur wenn Sie etwas brauchen. Den Preis nenne ich Ihnen, bevor ich anfange.</p><strong>${chf(P.stundenansatz)} pro Stunde</strong></li><li><h3>Betreuung</h3><p>Freiwillig. Bis 30 Minuten kleine Änderungen im Monat, zum Beispiel Preise, Fotos und Öffnungszeiten. Jeden Monat kündbar.</p><strong>${chf(P.betreuung)} pro Monat</strong></li></ul></section>
 
 <section class="nachher"><h2>Und wenn sich später etwas ändert?</h2><p class="lead">Neue Preise, andere Öffnungszeiten, ein neues Foto: Sie wählen vor der Offerte, wer das macht.</p>
 <div class="drei"><div><h3>Ich mache es für Sie</h3><p>Sie schicken mir eine Nachricht, ich ändere es. Sie zahlen nach Aufwand oder wählen die Betreuung.</p></div>
